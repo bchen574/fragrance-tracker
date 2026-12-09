@@ -79,7 +79,7 @@ export function FragranceList({ fragrances }: { fragrances: Fragrance[] }) {
   )
 
   return (
-    <div className="flex w-full max-w-5xl flex-col gap-4">
+    <div className="flex w-full max-w-5xl flex-col gap-4 p-4 md:px-6 lg:px-6">
       <div className="flex flex-row flex-wrap gap-2">
         <Toggle
           variant="outline"

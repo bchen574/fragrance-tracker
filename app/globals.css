@@ -40,7 +40,7 @@
 }
 
 .dark {
-  --background: oklch(0.145 0.008 326);
+  --background: oklch(27.006% 0.03108 328.734);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.212 0.019 322.12);
   --card-foreground: oklch(0.985 0 0);
@@ -121,7 +121,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-mauve-100 text-foreground dark:bg-mauve-800;
+    @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
