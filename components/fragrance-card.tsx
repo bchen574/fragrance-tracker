@@ -68,7 +68,7 @@ function FragranceReviewList({ reviews = [] }: { reviews?: Review[] }) {
   if (visibleReviews.length === 0) return null
 
   return (
-    <div className="flex w-full flex-col gap-1">
+    <div className="z-0 flex w-full flex-col gap-1">
       <Separator className="bg-muted-foreground opacity-10" />
       <div className="flex flex-row flex-wrap gap-x-5 gap-y-2 pt-1">
         {visibleReviews.map((review) => (
