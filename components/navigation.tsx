@@ -12,7 +12,7 @@ import { Flower } from "lucide-react"
 
 export function Navigation() {
   return (
-    <div className="bg-r sticky top-0 z-70 mx-4 flex w-full max-w-5xl flex-row items-center bg-background px-4 pt-4 pb-4 shadow-lg shadow-background md:px-6 lg:px-6">
+    <div className="bg-r sticky top-0 z-50 mx-4 flex w-full max-w-5xl flex-row items-center bg-background px-4 pt-4 pb-4 shadow-lg shadow-background md:px-6 lg:px-6">
       <NavigationMenu>
         <NavigationMenuList>
           <Flower className="text-rose-600"></Flower>{" "}
