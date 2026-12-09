@@ -1,26 +1,28 @@
 import { Check } from "lucide-react"
 
-import type { Accord } from "@/types/accord"
-
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-export function EditFragranceAccords({
-  title,
-  accords,
+type ToggleOption = {
+  id: number
+  name: string
+  category: string
+}
+
+export function GroupedToggleSelect({
+  toggleOptions,
   value,
   onChange,
 }: {
-  title: string
-  accords: Accord[]
+  toggleOptions: ToggleOption[]
   value: number[]
   onChange: (value: number[]) => void
 }) {
-  const accordsGrouped = Object.groupBy(accords, (accord) => accord.category)
-
+  const groupedOptions = Object.groupBy(
+    toggleOptions,
+    (option) => option.category
+  )
   return (
     <div>
-      <h1 className="text-md pb-2 font-medium">{title}</h1>
-
       <div className="flex flex-col">
         <ToggleGroup
           multiple
@@ -30,21 +32,21 @@ export function EditFragranceAccords({
           onValueChange={(values) => onChange(values.map(Number))}
           className="flex w-full flex-col items-start"
         >
-          {Object.entries(accordsGrouped).map(([accordGroup, accords]) => (
-            <div key={accordGroup} className="py-2">
+          {Object.entries(groupedOptions).map(([group, options]) => (
+            <div key={group} className="py-2">
               <h2 className="mb-2 text-xs font-medium text-muted-foreground">
-                {accordGroup}
+                {group}
               </h2>
               <div className="flex flex-row flex-wrap gap-2">
-                {accords?.map((accord) => (
+                {options?.map((option) => (
                   <ToggleGroupItem
-                    key={accord.id}
+                    key={option.id}
                     variant="outline"
                     size="sm"
                     className="group rounded-full data-pressed:bg-foreground data-pressed:text-background"
-                    value={String(accord.id)}
+                    value={String(option.id)}
                   >
-                    {accord.name}
+                    {option.name}
                     <Check className="hidden text-background group-aria-pressed:block" />
                   </ToggleGroupItem>
                 ))}

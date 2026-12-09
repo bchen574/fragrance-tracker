@@ -8,7 +8,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
-import { useForm, Controller } from "react-hook-form"
+import { useForm, Controller, useController } from "react-hook-form"
 
 import { useState } from "react"
 import { Separator } from "./ui/separator"
@@ -21,7 +21,7 @@ import { SquarePen } from "lucide-react"
 
 import { useUpdateFragranceAccords } from "@/hooks/use-update-fragrance-accords"
 import { toast } from "sonner"
-import { EditFragranceAccords } from "./edit-fragrance-accords"
+import { GroupedToggleSelect } from "./edit-fragrance-toggle"
 
 export function EditFragranceDrawer({
   id,
@@ -35,17 +35,24 @@ export function EditFragranceDrawer({
   accords: Fragrance["accords"]
   characters: Fragrance["characters"]
 }) {
+  // Fetches all accords.
   const { data: allAccords = [] } = useAccords()
-  const [open, setOpen] = useState(false)
+  const { data: allCharacters = [] } = useCharacters()
 
+  // Write a mutation to update the fragrance's accords.
+  const mutation = useUpdateFragranceAccords()
+
+  // Initialize the form for accords and other details (future).
   const form = useForm({
     defaultValues: {
       accords: accords.map((accord) => accord.id),
     },
   })
 
-  const mutation = useUpdateFragranceAccords()
+  // State to manage the open/close state of the drawer.
+  const [open, setOpen] = useState(false)
 
+  //Function that handles form submission and mutates data.
   function onSubmit(data: { accords: number[] }) {
     mutation.mutate(
       {
@@ -64,6 +71,11 @@ export function EditFragranceDrawer({
       }
     )
   }
+
+  const { field: accordsField } = useController({
+    name: "accords",
+    control: form.control,
+  })
 
   return (
     <Drawer
@@ -93,18 +105,7 @@ export function EditFragranceDrawer({
         </DrawerHeader>
 
         <div className="p-4">
-          <Controller
-            control={form.control}
-            name="accords"
-            render={({ field }) => (
-              <EditFragranceAccords
-                title="Accords"
-                accords={allAccords}
-                value={field.value}
-                onChange={field.onChange}
-              />
-            )}
-          />
+          <GroupedToggleSelect toggleOptions={allAccords} {...accordsField} />
         </div>
 
         <DrawerFooter>
