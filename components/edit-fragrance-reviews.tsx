@@ -33,6 +33,7 @@ export function EditFragranceComments({
           disabled={disabled}
           onChange={(event) => onChange({ ...value, text: event.target.value })}
         />
+        <span className="h-2"></span>
         <Field orientation="horizontal" className="items-center gap-2">
           <Checkbox
             id={likeId}
@@ -40,8 +41,14 @@ export function EditFragranceComments({
             disabled={disabled}
             onCheckedChange={(liked) => onChange({ ...value, liked })}
           />
-          <FieldLabel htmlFor={likeId}>Liked by {user}</FieldLabel>
+          <FieldLabel
+            htmlFor={likeId}
+            className="text-xs text-muted-foreground"
+          >
+            Liked by {user}
+          </FieldLabel>
         </Field>
+        <span className="h-4"></span>
       </FieldContent>
     </Field>
   )
