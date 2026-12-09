@@ -187,7 +187,7 @@ export function EditFragranceDrawer({
         <SquarePen />
       </DrawerTrigger>
 
-      <DrawerContent className="w-full max-w-150">
+      <DrawerContent className="max-h-dvh w-full max-w-150">
         <DrawerHeader>
           <div className="flex items-center gap-3 pb-3">
             <DrawerTitle className="min-w-0 wrap-anywhere">
@@ -199,6 +199,7 @@ export function EditFragranceDrawer({
               disabled={isBusy}
               onApply={setDraftIdentity}
             />
+
             <Dialog
               open={deleteOpen}
               onOpenChange={(nextOpen, eventDetails) => {
@@ -217,9 +218,9 @@ export function EditFragranceDrawer({
                 render={
                   <Button
                     type="button"
-                    variant="destructive"
+                    variant="ghost"
                     size="icon-sm"
-                    className="ml-auto"
+                    className="ml-auto text-muted-foreground"
                   />
                 }
               >
@@ -268,9 +269,9 @@ export function EditFragranceDrawer({
           <Separator />
         </DrawerHeader>
 
-        <div className="p-4">
+        <div className="flex-1 overflow-y-auto p-4">
           <Tabs defaultValue="accords" className="">
-            <TabsList variant="line">
+            <TabsList variant="line" className="">
               <TabsTrigger value="accords">Accords</TabsTrigger>
               <TabsTrigger value="characters">Characters</TabsTrigger>
               <TabsTrigger value="comments">Comments</TabsTrigger>
