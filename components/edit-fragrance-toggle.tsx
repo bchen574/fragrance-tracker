@@ -22,7 +22,7 @@ export function GroupedToggleSelect({
     (option) => option.category
   )
   return (
-    <div>
+    <div className="">
       <div className="flex flex-col">
         <ToggleGroup
           multiple

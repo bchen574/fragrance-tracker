@@ -269,26 +269,26 @@ export function EditFragranceDrawer({
           <Separator />
         </DrawerHeader>
 
-        <div className="flex-1 overflow-y-auto p-4">
-          <Tabs defaultValue="accords" className="">
+        <div className="flex min-h-0 flex-1 flex-col p-4">
+          <Tabs defaultValue="accords" className="min-h-0 flex-1">
             <TabsList variant="line" className="">
               <TabsTrigger value="accords">Accords</TabsTrigger>
               <TabsTrigger value="characters">Characters</TabsTrigger>
               <TabsTrigger value="comments">Comments</TabsTrigger>
             </TabsList>
-            <TabsContent value="accords">
+            <TabsContent value="accords" className="min-h-0 overflow-y-auto">
               <GroupedToggleSelect
                 toggleOptions={allAccords}
                 {...accordsField}
               />
             </TabsContent>
-            <TabsContent value="characters">
+            <TabsContent value="characters" className="min-h-0 overflow-y-auto">
               <GroupedToggleSelect
                 toggleOptions={allCharacters}
                 {...charactersField}
               />
             </TabsContent>
-            <TabsContent value="comments">
+            <TabsContent value="comments" className="min-h-0 overflow-y-auto">
               <EditFragranceComments
                 user="Brian"
                 disabled={isBusy}
