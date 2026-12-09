@@ -10,6 +10,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import type { Fragrance } from "@/types/fragrance"
+import { Pencil } from "lucide-react"
 
 type FragranceIdentity = Pick<Fragrance, "name" | "brand">
 
@@ -47,9 +48,9 @@ export function EditFragranceIdentity({
     >
       <PopoverTrigger
         disabled={disabled}
-        render={<Button type="button" variant="outline" size="xs" />}
+        render={<Button type="button" variant="ghost" size="sm" />}
       >
-        Edit
+        <Pencil className="text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent className="max-w-[calc(100vw-2rem)]">
         <PopoverTitle>Edit fragrance details</PopoverTitle>
