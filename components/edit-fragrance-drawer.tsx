@@ -2,74 +2,144 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
-import { useForm, Controller, useController } from "react-hook-form"
+import { useForm, useController } from "react-hook-form"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Separator } from "./ui/separator"
 
 import { Button } from "@/components/ui/button"
 
 import { useAccords } from "@/hooks/use-accords"
-import type { Fragrance } from "@/types/fragrance"
-import { SquarePen } from "lucide-react"
+import type { Fragrance, Review, ReviewDrafts } from "@/types/fragrance"
+import { getReviewUpdates } from "@/lib/fragrances"
+import { SquarePen, Trash2 } from "lucide-react"
 
-import { useUpdateFragranceAccords } from "@/hooks/use-update-fragrance-accords"
+import { useDeleteFragrance } from "@/hooks/use-delete-fragrance"
+import { useUpdateFragrance } from "@/hooks/use-update-fragrance"
 import { toast } from "sonner"
 import { GroupedToggleSelect } from "./edit-fragrance-toggle"
+import { useCharacters } from "@/hooks/use-characters"
+import { EditFragranceComments } from "./edit-fragrance-reviews"
+import { EditFragranceIdentity } from "./edit-fragrance-identity"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
+type EditFragranceValues = {
+  accords: number[]
+  characters: number[]
+  reviews: ReviewDrafts
+}
+
+function getReviewDraft(
+  reviews: Review[] | undefined,
+  user: keyof ReviewDrafts
+) {
+  const review = reviews?.find((entry) => entry.user === user)
+  return { text: review?.text ?? "", liked: review?.liked === true }
+}
 
 export function EditFragranceDrawer({
   id,
   name,
   brand,
   accords,
+  characters,
+  reviews,
 }: {
   id: number
   name: string
   brand: string
   accords: Fragrance["accords"]
   characters: Fragrance["characters"]
+  reviews: Fragrance["reviews"]
 }) {
   // Fetches all accords.
   const { data: allAccords = [] } = useAccords()
   const { data: allCharacters = [] } = useCharacters()
 
   // Write a mutation to update the fragrance's accords.
-  const mutation = useUpdateFragranceAccords()
+  const mutation = useUpdateFragrance()
+  const deleteMutation = useDeleteFragrance()
+  const cancelDeleteRef = useRef<HTMLButtonElement>(null)
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const [draftIdentity, setDraftIdentity] = useState<Pick<
+    Fragrance,
+    "name" | "brand"
+  > | null>(null)
+  const identity = draftIdentity ?? { name, brand }
+  const isBusy = mutation.isPending || deleteMutation.isPending
 
   // Initialize the form for accords and other details (future).
-  const form = useForm({
-    defaultValues: {
-      accords: accords.map((accord) => accord.id),
+  const savedValues: EditFragranceValues = {
+    accords: accords.map((accord) => accord.id),
+    characters: (characters ?? []).map((character) => character.id),
+    reviews: {
+      Brian: getReviewDraft(reviews, "Brian"),
+      Cathy: getReviewDraft(reviews, "Cathy"),
     },
-  })
+  }
+  const form = useForm({ defaultValues: savedValues })
 
   // State to manage the open/close state of the drawer.
   const [open, setOpen] = useState(false)
 
   //Function that handles form submission and mutates data.
-  function onSubmit(data: { accords: number[] }) {
+  function onSubmit(data: EditFragranceValues) {
+    if (isBusy || deleteOpen) return
+
     mutation.mutate(
       {
         fragranceId: id,
+        identity:
+          identity.name !== name || identity.brand !== brand
+            ? identity
+            : undefined,
         accordIds: data.accords,
+        characterIds: data.characters,
+        reviews: getReviewUpdates(data.reviews, reviews),
       },
       {
         onSuccess: () => {
           form.reset(data)
-          toast.success("Fragrance updated.", { position: "top-center" })
+          setDraftIdentity(null)
+          toast.success("Fragrance updated.", {
+            position: "top-center",
+          })
           setOpen(false)
         },
-        onError: () => {
-          toast.error("Failed to update fragrance")
+        onError: (error) => {
+          toast.error("Failed to update fragrance", {
+            description: error.message,
+          })
         },
       }
     )
+  }
+
+  function confirmDelete() {
+    if (isBusy) return
+
+    deleteMutation.mutate(id, {
+      onSuccess: () => {
+        setDeleteOpen(false)
+        setOpen(false)
+        toast.success("Fragrance deleted.", { position: "top-center" })
+      },
+    })
   }
 
   const { field: accordsField } = useController({
@@ -77,12 +147,37 @@ export function EditFragranceDrawer({
     control: form.control,
   })
 
+  const { field: charactersField } = useController({
+    name: "characters",
+    control: form.control,
+  })
+
+  const { field: brianReviewField } = useController({
+    name: "reviews.Brian",
+    control: form.control,
+  })
+
+  const { field: cathyReviewField } = useController({
+    name: "reviews.Cathy",
+    control: form.control,
+  })
+
   return (
     <Drawer
       swipeDirection="right"
-      onOpenChange={(open) => {
-        setOpen(open)
-        if (!open) form.reset()
+      onOpenChange={(nextOpen, eventDetails) => {
+        if (!nextOpen && (isBusy || deleteOpen)) {
+          eventDetails.cancel()
+          return
+        }
+
+        setOpen(nextOpen)
+        if (nextOpen) {
+          form.reset(savedValues)
+        } else {
+          form.reset()
+          setDraftIdentity(null)
+        }
       }}
       open={open}
     >
@@ -92,25 +187,125 @@ export function EditFragranceDrawer({
         <SquarePen />
       </DrawerTrigger>
 
-      <DrawerContent className="w-150">
+      <DrawerContent className="w-full max-w-150">
         <DrawerHeader>
-          <DrawerTitle>
-            <div className="flex flex-row items-center gap-1 pb-3">
-              <h4 className="font-medium">{name}</h4>
-              <h4>·</h4>
-              <h4 className="text-muted-foreground">{brand}</h4>
-            </div>
-            <Separator />
-          </DrawerTitle>
+          <div className="flex items-center gap-3 pb-3">
+            <DrawerTitle className="min-w-0 wrap-anywhere">
+              {identity.name} ·{" "}
+              <span className="text-muted-foreground">{identity.brand}</span>
+            </DrawerTitle>
+            <EditFragranceIdentity
+              identity={identity}
+              disabled={isBusy}
+              onApply={setDraftIdentity}
+            />
+            <Dialog
+              open={deleteOpen}
+              onOpenChange={(nextOpen, eventDetails) => {
+                if (!nextOpen && deleteMutation.isPending) {
+                  eventDetails.cancel()
+                  return
+                }
+
+                if (nextOpen) deleteMutation.reset()
+                setDeleteOpen(nextOpen)
+              }}
+            >
+              <DialogTrigger
+                aria-label="Delete fragrance"
+                disabled={isBusy}
+                render={
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon-sm"
+                    className="ml-auto"
+                  />
+                }
+              >
+                <Trash2 aria-hidden="true" />
+              </DialogTrigger>
+              <DialogContent
+                initialFocus={cancelDeleteRef}
+                showCloseButton={false}
+              >
+                <DialogHeader>
+                  <DialogTitle>
+                    Are you sure you want to delete this fragrance?
+                  </DialogTitle>
+                  <DialogDescription>
+                    {name} by {brand} will be deleted along with its saved
+                    accord and character selections and reviews.
+                  </DialogDescription>
+                </DialogHeader>
+                {deleteMutation.error && (
+                  <p role="alert" className="text-destructive">
+                    {deleteMutation.error.message}
+                  </p>
+                )}
+                <DialogFooter>
+                  <DialogClose
+                    ref={cancelDeleteRef}
+                    disabled={deleteMutation.isPending}
+                    render={<Button type="button" variant="outline" />}
+                  >
+                    Cancel
+                  </DialogClose>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    disabled={isBusy}
+                    onClick={confirmDelete}
+                  >
+                    {deleteMutation.isPending
+                      ? "Deleting…"
+                      : "Delete fragrance"}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
+          <Separator />
         </DrawerHeader>
 
         <div className="p-4">
-          <GroupedToggleSelect toggleOptions={allAccords} {...accordsField} />
+          <Tabs defaultValue="accords" className="">
+            <TabsList variant="line">
+              <TabsTrigger value="accords">Accords</TabsTrigger>
+              <TabsTrigger value="characters">Characters</TabsTrigger>
+              <TabsTrigger value="comments">Comments</TabsTrigger>
+            </TabsList>
+            <TabsContent value="accords">
+              <GroupedToggleSelect
+                toggleOptions={allAccords}
+                {...accordsField}
+              />
+            </TabsContent>
+            <TabsContent value="characters">
+              <GroupedToggleSelect
+                toggleOptions={allCharacters}
+                {...charactersField}
+              />
+            </TabsContent>
+            <TabsContent value="comments">
+              <EditFragranceComments
+                user="Brian"
+                disabled={isBusy}
+                {...brianReviewField}
+              />
+              <EditFragranceComments
+                user="Cathy"
+                disabled={isBusy}
+                {...cathyReviewField}
+              />
+            </TabsContent>
+          </Tabs>
         </div>
 
         <DrawerFooter>
           <div className="flex flex-row gap-2">
             <DrawerClose
+              disabled={isBusy}
               render={
                 <Button className="flex-1" variant="secondary" size="lg" />
               }
@@ -123,6 +318,7 @@ export function EditFragranceDrawer({
               variant="default"
               className="flex-1"
               size="lg"
+              disabled={isBusy || deleteOpen}
               onClick={form.handleSubmit(onSubmit)}
             >
               Save Changes

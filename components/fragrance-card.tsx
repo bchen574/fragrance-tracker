@@ -1,12 +1,4 @@
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card"
 
 import { Drawer, DrawerTrigger } from "@/components/ui/drawer"
 import { EditFragranceDrawer } from "./edit-fragrance-drawer"
@@ -68,18 +60,25 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
   )
 }
 
-function FragranceReviewList({ reviews }: { reviews: Review[] }) {
+function FragranceReviewList({ reviews = [] }: { reviews?: Review[] }) {
+  const visibleReviews = reviews
+    .map((review) => ({ ...review, text: review.text?.trim() }))
+    .filter((review) => review.liked === true || review.text)
+
+  if (visibleReviews.length === 0) return null
+
   return (
     <div className="flex w-full flex-col gap-1">
       <Separator />
       <div className="flex flex-row flex-wrap gap-x-5 gap-y-2 pt-1">
-        {reviews.map((review) => (
+        {visibleReviews.map((review) => (
           <div className="flex flex-row text-xs" key={review.user}>
             <p className="text-muted-foreground">
               <span className="font-medium text-foreground">
-                {review.user}:
-              </span>{" "}
-              {review.text}
+                {review.user}
+                {review.text && ":"}
+              </span>
+              {review.text && ` ${review.text}`}
             </p>
 
             {review.liked && (
@@ -124,11 +123,12 @@ export function FragranceCard({
               brand={brand}
               accords={accords}
               characters={characters}
+              reviews={reviews}
             />
           </CardAction>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          {reviews && <FragranceReviewList reviews={reviews} />}
+          <FragranceReviewList reviews={reviews} />
         </CardContent>
       </Card>
     </Drawer>

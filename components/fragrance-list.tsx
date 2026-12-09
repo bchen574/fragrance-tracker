@@ -5,6 +5,7 @@ import { FragranceCard } from "./fragrance-card"
 import type { Fragrance } from "@/types/fragrance"
 import { Toggle } from "@/components/ui/toggle"
 import { Heart } from "lucide-react"
+import { AddFragranceDrawer } from "./add-fragrance-drawer"
 
 type User = "Brian" | "Cathy"
 
@@ -79,7 +80,7 @@ export function FragranceList({ fragrances }: { fragrances: Fragrance[] }) {
 
   return (
     <div className="flex w-full max-w-5xl flex-col gap-4">
-      <div className="flex flex-row gap-2">
+      <div className="flex flex-row flex-wrap gap-2">
         <Toggle
           variant="outline"
           size="sm"
@@ -99,6 +100,8 @@ export function FragranceList({ fragrances }: { fragrances: Fragrance[] }) {
           <Heart className="group-aria-pressed/toggle:fill-foreground" />
           Liked by Cathy
         </Toggle>
+
+        <AddFragranceDrawer />
       </div>
 
       {Object.entries(groupedFragrances).map(([brand, group]) => (
