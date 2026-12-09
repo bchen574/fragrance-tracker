@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --card: oklch(1 0 0);
+  --card: oklch(100% 0.00011 271.152);
   --card-foreground: oklch(0.145 0.008 326);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0.008 326);
@@ -35,12 +35,12 @@
   --sidebar-accent-foreground: oklch(0.212 0.019 322.12);
   --sidebar-border: oklch(0.922 0.005 325.62);
   --sidebar-ring: oklch(0.711 0.019 323.02);
-  --background: oklch(1 0 0);
+  --background: hwb(300 98% 0%);
   --foreground: oklch(0.145 0.008 326);
 }
 
 .dark {
-  --background: oklch(19.047% 0.02149 345.39);
+  --background: #1b1016;
   --foreground: oklch(0.985 0 0);
   --card: oklch(21.71% 0.02772 335.021);
   --card-foreground: oklch(0.985 0 0);

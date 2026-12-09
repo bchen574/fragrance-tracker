@@ -46,12 +46,16 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
       <div className="flex flex-row flex-wrap gap-x-1 gap-y-1">
         {props.type === "accord"
           ? props.values.map((accord) => (
-              <Badge key={accord.id} variant="outline">
+              <Badge key={accord.id} variant="default" className="bg-white/5">
                 {accord.name}
               </Badge>
             ))
           : props.values.map((character) => (
-              <Badge key={character.id} variant="outline">
+              <Badge
+                key={character.id}
+                variant="default"
+                className="bg-white/5"
+              >
                 {character.name}
               </Badge>
             ))}
