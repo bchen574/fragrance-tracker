@@ -43,11 +43,11 @@ export function GroupedToggleSelect({
                     key={option.id}
                     variant="outline"
                     size="sm"
-                    className="group rounded-full data-pressed:bg-foreground data-pressed:text-background"
+                    className="group rounded-full data-pressed:bg-pink-200 data-pressed:text-primary"
                     value={String(option.id)}
                   >
                     {option.name}
-                    <Check className="hidden text-background group-aria-pressed:block" />
+                    <Check className="hidden text-primary group-aria-pressed:block" />
                   </ToggleGroupItem>
                 ))}
               </div>
