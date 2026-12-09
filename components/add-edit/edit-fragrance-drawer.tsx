@@ -11,7 +11,7 @@ import { useForm, useController } from "react-hook-form"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import { useRef, useState } from "react"
-import { Separator } from "./ui/separator"
+import { Separator } from "../ui/separator"
 
 import { Button } from "@/components/ui/button"
 

@@ -5,7 +5,7 @@ import { FragranceCard } from "./fragrance-card"
 import type { Fragrance } from "@/types/fragrance"
 import { Toggle } from "@/components/ui/toggle"
 import { Heart } from "lucide-react"
-import { AddFragranceDrawer } from "./add-fragrance-drawer"
+import { AddFragranceDrawer } from "./add-edit/add-fragrance-drawer"
 
 type User = "Brian" | "Cathy"
 

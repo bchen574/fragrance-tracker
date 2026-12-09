@@ -1,7 +1,7 @@
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card"
 
 import { Drawer, DrawerTrigger } from "@/components/ui/drawer"
-import { EditFragranceDrawer } from "./edit-fragrance-drawer"
+import { EditFragranceDrawer } from "./add-edit/edit-fragrance-drawer"
 
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -69,7 +69,7 @@ function FragranceReviewList({ reviews = [] }: { reviews?: Review[] }) {
 
   return (
     <div className="flex w-full flex-col gap-1">
-      <Separator />
+      <Separator className="bg-muted-foreground opacity-10" />
       <div className="flex flex-row flex-wrap gap-x-5 gap-y-2 pt-1">
         {visibleReviews.map((review) => (
           <div className="flex flex-row text-xs" key={review.user}>

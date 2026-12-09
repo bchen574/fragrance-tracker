@@ -5,8 +5,8 @@ import { Plus } from "lucide-react"
 import { useController, useForm } from "react-hook-form"
 import { toast } from "sonner"
 
-import { GroupedToggleSelect } from "@/components/edit-fragrance-toggle"
-import { EditFragranceComments } from "@/components/edit-fragrance-reviews"
+import { GroupedToggleSelect } from "@/components/add-edit/edit-fragrance-toggle"
+import { EditFragranceComments } from "@/components/add-edit/edit-fragrance-reviews"
 import { Button } from "@/components/ui/button"
 import {
   Drawer,
