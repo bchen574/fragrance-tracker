@@ -6,6 +6,15 @@ import { cn } from "@/lib/utils"
 import { Navigation } from "../components/navigation"
 import { Providers } from "./providers"
 import { Toaster } from "@/components/ui/sonner"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Sniffer Diary",
+  description: "A personal fragrance collection and review tracker.",
+  icons: {
+    icon: "/flower.svg",
+  },
+}
 
 const geistHeading = Geist({ subsets: ["latin"], variable: "--font-heading" })
 
