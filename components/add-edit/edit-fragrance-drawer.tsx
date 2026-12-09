@@ -307,9 +307,7 @@ export function EditFragranceDrawer({
           <div className="flex flex-row gap-2">
             <DrawerClose
               disabled={isBusy}
-              render={
-                <Button className="flex-1" variant="secondary" size="lg" />
-              }
+              render={<Button className="flex-1" variant="outline" size="lg" />}
             >
               Cancel
             </DrawerClose>
