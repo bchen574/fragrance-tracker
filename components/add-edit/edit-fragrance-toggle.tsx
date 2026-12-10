@@ -43,7 +43,7 @@ export function GroupedToggleSelect({
                     key={option.id}
                     variant="outline"
                     size="sm"
-                    className="group rounded-full data-pressed:bg-foreground/10"
+                    className="group rounded-full data-pressed:bg-pink-100 data-pressed:text-pink-800"
                     value={String(option.id)}
                   >
                     {option.name}

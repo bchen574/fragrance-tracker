@@ -49,7 +49,7 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
               <Badge
                 key={accord.id}
                 variant="default"
-                className="bg-rose-50 text-gray-700 dark:bg-white/5 dark:text-gray-300"
+                className="bg-pink-50 text-gray-700 dark:bg-pink-500/7 dark:text-gray-300"
               >
                 {accord.name}
               </Badge>
@@ -58,7 +58,7 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
               <Badge
                 key={character.id}
                 variant="default"
-                className="bg-rose-50 text-gray-700 dark:bg-white/5 dark:text-gray-300"
+                className="bg-pink-50 text-gray-700 dark:bg-pink-500/7 dark:text-gray-300"
               >
                 {character.name}
               </Badge>
