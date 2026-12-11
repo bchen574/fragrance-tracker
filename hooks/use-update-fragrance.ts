@@ -6,24 +6,25 @@ import {
   updateFragranceReviews,
 } from "@/lib/fragrances"
 import type { Fragrance, ReviewUpdate } from "@/types/fragrance"
+import type { AccordSelection } from "@/types/accord"
 
 export function useUpdateFragrance() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({
       fragranceId,
-      accordIds,
+      accords,
       characterIds,
       reviews,
       identity,
     }: {
       fragranceId: number
-      accordIds: number[]
+      accords: AccordSelection[]
       characterIds: number[]
       reviews: ReviewUpdate[]
       identity?: Pick<Fragrance, "name" | "brand">
     }) => {
-      await updateFragranceAccords(fragranceId, accordIds)
+      await updateFragranceAccords(fragranceId, accords)
       await updateFragranceCharacters(fragranceId, characterIds)
       await updateFragranceReviews(fragranceId, reviews)
       if (identity) await updateFragranceIdentity(fragranceId, identity)

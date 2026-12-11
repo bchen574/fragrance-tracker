@@ -1,13 +1,17 @@
-import type { Accord } from "./accord"
+import type { Accord, AccordStrength } from "./accord"
 import type { Character } from "./character"
 
 export type Fragrance = {
   id: number
   brand: string
   name: string
-  accords: Pick<Accord, "id" | "name">[]
+  accords: FragranceAccord[]
   characters?: Pick<Character, "id" | "name">[]
   reviews?: Review[]
+}
+
+export type FragranceAccord = Pick<Accord, "id" | "name"> & {
+  strength: AccordStrength
 }
 
 export type Review = {

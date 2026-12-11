@@ -1,4 +1,9 @@
 import { supabase } from "./supabase"
+import {
+  defaultAccordStrength,
+  type AccordSelection,
+  type AccordStrength,
+} from "@/types/accord"
 import type { Fragrance, ReviewDrafts, ReviewUpdate } from "@/types/fragrance"
 
 export async function updateFragranceIdentity(
@@ -12,7 +17,8 @@ export async function updateFragranceIdentity(
     .select("id")
     .single()
 
-  if (error) throw new Error(`Could not update name and brand. ${error.message}`)
+  if (error)
+    throw new Error(`Could not update name and brand. ${error.message}`)
 }
 
 export async function deleteFragrance(fragranceId: number) {
@@ -30,7 +36,7 @@ export async function deleteFragrance(fragranceId: number) {
 export type CreateFragranceInput = {
   name: string
   brand: string
-  accordIds: number[]
+  accords: AccordSelection[]
   characterIds: number[]
   reviews: ReviewDrafts
 }
@@ -62,7 +68,9 @@ export class PartialFragranceSaveError extends Error {
     readonly retry: () => Promise<number>
   ) {
     super(
-      error instanceof Error ? error.message : "Could not save fragrance details."
+      error instanceof Error
+        ? error.message
+        : "Could not save fragrance details."
     )
   }
 }
@@ -87,7 +95,7 @@ async function saveFragranceDetails(
 export async function createFragrance({
   name,
   brand,
-  accordIds,
+  accords,
   characterIds,
   reviews,
 }: CreateFragranceInput) {
@@ -105,8 +113,8 @@ export async function createFragrance({
   const reviewUpdates = getReviewUpdates(reviews)
 
   const updates: (() => Promise<void>)[] = []
-  if (accordIds.length) {
-    updates.push(() => updateFragranceAccords(fragranceId, accordIds))
+  if (accords.length) {
+    updates.push(() => updateFragranceAccords(fragranceId, accords))
   }
   if (characterIds.length) {
     updates.push(() => updateFragranceCharacters(fragranceId, characterIds))
@@ -123,6 +131,7 @@ type FragranceRow = {
   brand: string
   name: string
   fragrance_accords: {
+    strength: AccordStrength | null
     accords: { id: number; name: string }
   }[]
   fragrance_characters: {
@@ -143,7 +152,7 @@ export async function getFragrances(): Promise<Fragrance[]> {
     id,
     brand,
     name,
-    fragrance_accords (accords (id, name)),
+    fragrance_accords (strength, accords (id, name)),
     fragrance_characters (characters (id, name)),
     reviews (review, like, users (name))
   `
@@ -164,6 +173,7 @@ export async function getFragrances(): Promise<Fragrance[]> {
       accords: fragrance.fragrance_accords.map((item) => ({
         id: item.accords.id,
         name: item.accords.name,
+        strength: item.strength ?? defaultAccordStrength,
       })),
 
       characters: fragrance.fragrance_characters.map((item) => ({
@@ -182,7 +192,7 @@ export async function getFragrances(): Promise<Fragrance[]> {
 
 export async function updateFragranceAccords(
   fragranceId: number,
-  accordIds: number[]
+  accords: AccordSelection[]
 ) {
   const { error: deleteError } = await supabase
     .from("fragrance_accords")
@@ -193,14 +203,15 @@ export async function updateFragranceAccords(
     throw new Error(`Could not remove existing accords. ${deleteError.message}`)
   }
 
-  if (accordIds.length === 0) return
+  if (accords.length === 0) return
 
   const { error: insertError } = await supabase
     .from("fragrance_accords")
     .insert(
-      accordIds.map((accordId) => ({
+      accords.map(({ id, strength }) => ({
         fragrance_id: fragranceId,
-        accord_id: accordId,
+        accord_id: id,
+        strength,
       }))
     )
 
@@ -219,7 +230,9 @@ export async function updateFragranceCharacters(
     .eq("fragrance_id", fragranceId)
 
   if (deleteError) {
-    throw new Error(`Could not remove existing characters. ${deleteError.message}`)
+    throw new Error(
+      `Could not remove existing characters. ${deleteError.message}`
+    )
   }
 
   if (characterIds.length === 0) return

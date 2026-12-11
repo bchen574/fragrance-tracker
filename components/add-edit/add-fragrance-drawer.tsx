@@ -6,6 +6,7 @@ import { useController, useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 import { GroupedToggleSelect } from "@/components/add-edit/edit-fragrance-toggle"
+import { FragranceAccordPicker } from "./fragrance-accord-picker"
 import { EditFragranceComments } from "@/components/add-edit/edit-fragrance-reviews"
 import { Button } from "@/components/ui/button"
 import {
@@ -46,7 +47,7 @@ export function AddFragranceDrawer() {
     defaultValues: {
       name: "",
       brand: "",
-      accordIds: [],
+      accords: [],
       characterIds: [],
       reviews: {
         Brian: { text: "", liked: false },
@@ -57,7 +58,7 @@ export function AddFragranceDrawer() {
   const { errors, isSubmitting } = form.formState
 
   const { field: accordsField } = useController({
-    name: "accordIds",
+    name: "accords",
     control: form.control,
   })
   const { field: charactersField } = useController({
@@ -171,9 +172,11 @@ export function AddFragranceDrawer() {
                 <TabsTrigger value="comments">Comments</TabsTrigger>
               </TabsList>
               <TabsContent value="accords">
-                <GroupedToggleSelect
-                  toggleOptions={accords}
-                  {...accordsField}
+                <FragranceAccordPicker
+                  options={accords}
+                  value={accordsField.value}
+                  onChange={accordsField.onChange}
+                  disabled={isSubmitting || partialSave !== null}
                 />
               </TabsContent>
               <TabsContent value="characters">

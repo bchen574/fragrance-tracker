@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button"
 
 import { useAccords } from "@/hooks/use-accords"
 import type { Fragrance, Review, ReviewDrafts } from "@/types/fragrance"
+import type { AccordSelection } from "@/types/accord"
 import { getReviewUpdates } from "@/lib/fragrances"
 import { SquarePen, Trash2 } from "lucide-react"
 
@@ -24,6 +25,7 @@ import { useDeleteFragrance } from "@/hooks/use-delete-fragrance"
 import { useUpdateFragrance } from "@/hooks/use-update-fragrance"
 import { toast } from "sonner"
 import { GroupedToggleSelect } from "./edit-fragrance-toggle"
+import { FragranceAccordPicker } from "./fragrance-accord-picker"
 import { useCharacters } from "@/hooks/use-characters"
 import { EditFragranceComments } from "./edit-fragrance-reviews"
 import { EditFragranceIdentity } from "./edit-fragrance-identity"
@@ -39,7 +41,7 @@ import {
 } from "@/components/ui/dialog"
 
 type EditFragranceValues = {
-  accords: number[]
+  accords: AccordSelection[]
   characters: number[]
   reviews: ReviewDrafts
 }
@@ -84,8 +86,9 @@ export function EditFragranceDrawer({
   const isBusy = mutation.isPending || deleteMutation.isPending
 
   // Initialize the form for accords and other details (future).
+  // They are passed in from parent prop.
   const savedValues: EditFragranceValues = {
-    accords: accords.map((accord) => accord.id),
+    accords: accords.map(({ id, strength }) => ({ id, strength })),
     characters: (characters ?? []).map((character) => character.id),
     reviews: {
       Brian: getReviewDraft(reviews, "Brian"),
@@ -108,7 +111,7 @@ export function EditFragranceDrawer({
           identity.name !== name || identity.brand !== brand
             ? identity
             : undefined,
-        accordIds: data.accords,
+        accords: data.accords,
         characterIds: data.characters,
         reviews: getReviewUpdates(data.reviews, reviews),
       },
@@ -277,9 +280,11 @@ export function EditFragranceDrawer({
               <TabsTrigger value="comments">Comments</TabsTrigger>
             </TabsList>
             <TabsContent value="accords" className="min-h-0 overflow-y-auto">
-              <GroupedToggleSelect
-                toggleOptions={allAccords}
-                {...accordsField}
+              <FragranceAccordPicker
+                options={allAccords}
+                value={accordsField.value}
+                onChange={accordsField.onChange}
+                disabled={isBusy}
               />
             </TabsContent>
             <TabsContent value="characters" className="min-h-0 overflow-y-auto">
