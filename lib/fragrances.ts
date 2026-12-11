@@ -1,10 +1,14 @@
 import { supabase } from "./supabase"
 import {
   defaultAccordStrength,
-  type AccordSelection,
   type AccordStrength,
 } from "@/types/accord"
-import type { Fragrance, ReviewDrafts, ReviewUpdate } from "@/types/fragrance"
+import type {
+  Fragrance,
+  FragranceAccord,
+  ReviewDrafts,
+  ReviewUpdate,
+} from "@/types/fragrance"
 
 export async function updateFragranceIdentity(
   fragranceId: number,
@@ -36,7 +40,7 @@ export async function deleteFragrance(fragranceId: number) {
 export type CreateFragranceInput = {
   name: string
   brand: string
-  accords: AccordSelection[]
+  accords: FragranceAccord[]
   characterIds: number[]
   reviews: ReviewDrafts
 }
@@ -192,7 +196,7 @@ export async function getFragrances(): Promise<Fragrance[]> {
 
 export async function updateFragranceAccords(
   fragranceId: number,
-  accords: AccordSelection[]
+  accords: FragranceAccord[]
 ) {
   const { error: deleteError } = await supabase
     .from("fragrance_accords")

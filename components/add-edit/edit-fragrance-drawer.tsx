@@ -16,19 +16,27 @@ import { Separator } from "../ui/separator"
 import { Button } from "@/components/ui/button"
 
 import { useAccords } from "@/hooks/use-accords"
-import type { Fragrance, Review, ReviewDrafts } from "@/types/fragrance"
-import type { AccordSelection } from "@/types/accord"
+import type {
+  Fragrance,
+  FragranceAccord,
+  Review,
+  ReviewDrafts,
+} from "@/types/fragrance"
 import { getReviewUpdates } from "@/lib/fragrances"
 import { SquarePen, Trash2 } from "lucide-react"
 
 import { useDeleteFragrance } from "@/hooks/use-delete-fragrance"
 import { useUpdateFragrance } from "@/hooks/use-update-fragrance"
 import { toast } from "sonner"
-import { GroupedToggleSelect } from "./edit-fragrance-toggle"
-import { FragranceAccordPicker } from "./fragrance-accord-picker"
+
 import { useCharacters } from "@/hooks/use-characters"
 import { EditFragranceComments } from "./edit-fragrance-reviews"
 import { EditFragranceIdentity } from "./edit-fragrance-identity"
+import {
+  FragranceAccordStrengths,
+  FragranceAccordToggle,
+} from "@/components/add-edit/fragrance-accord-picker"
+import { GroupedToggleSelect } from "@/components/add-edit/edit-fragrance-toggle"
 import {
   Dialog,
   DialogClose,
@@ -41,7 +49,7 @@ import {
 } from "@/components/ui/dialog"
 
 type EditFragranceValues = {
-  accords: AccordSelection[]
+  accords: FragranceAccord[]
   characters: number[]
   reviews: ReviewDrafts
 }
@@ -88,7 +96,7 @@ export function EditFragranceDrawer({
   // Initialize the form for accords and other details (future).
   // They are passed in from parent prop.
   const savedValues: EditFragranceValues = {
-    accords: accords.map(({ id, strength }) => ({ id, strength })),
+    accords,
     characters: (characters ?? []).map((character) => character.id),
     reviews: {
       Brian: getReviewDraft(reviews, "Brian"),
@@ -276,11 +284,12 @@ export function EditFragranceDrawer({
           <Tabs defaultValue="accords" className="min-h-0 flex-1">
             <TabsList variant="line" className="">
               <TabsTrigger value="accords">Accords</TabsTrigger>
+              <TabsTrigger value="strengths">Strengths</TabsTrigger>
               <TabsTrigger value="characters">Characters</TabsTrigger>
               <TabsTrigger value="comments">Comments</TabsTrigger>
             </TabsList>
             <TabsContent value="accords" className="min-h-0 overflow-y-auto">
-              <FragranceAccordPicker
+              <FragranceAccordToggle
                 options={allAccords}
                 value={accordsField.value}
                 onChange={accordsField.onChange}
@@ -303,6 +312,13 @@ export function EditFragranceDrawer({
                 user="Cathy"
                 disabled={isBusy}
                 {...cathyReviewField}
+              />
+            </TabsContent>
+            <TabsContent value="strengths" className="min-h-0 overflow-y-auto">
+              <FragranceAccordStrengths
+                value={accordsField.value}
+                onChange={accordsField.onChange}
+                disabled={isBusy}
               />
             </TabsContent>
           </Tabs>

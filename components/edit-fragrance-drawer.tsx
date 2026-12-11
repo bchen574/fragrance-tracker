@@ -16,8 +16,12 @@ import { Separator } from "./ui/separator"
 import { Button } from "@/components/ui/button"
 
 import { useAccords } from "@/hooks/use-accords"
-import type { Fragrance, Review, ReviewDrafts } from "@/types/fragrance"
-import type { AccordSelection } from "@/types/accord"
+import type {
+  Fragrance,
+  FragranceAccord,
+  Review,
+  ReviewDrafts,
+} from "@/types/fragrance"
 import { getReviewUpdates } from "@/lib/fragrances"
 import { SquarePen, Trash2 } from "lucide-react"
 
@@ -41,7 +45,7 @@ import {
 } from "@/components/ui/dialog"
 
 type EditFragranceValues = {
-  accords: AccordSelection[]
+  accords: FragranceAccord[]
   characters: number[]
   reviews: ReviewDrafts
 }
@@ -87,7 +91,7 @@ export function EditFragranceDrawer({
 
   // Initialize the form for accords and other details (future).
   const savedValues: EditFragranceValues = {
-    accords: accords.map(({ id, strength }) => ({ id, strength })),
+    accords,
     characters: (characters ?? []).map((character) => character.id),
     reviews: {
       Brian: getReviewDraft(reviews, "Brian"),

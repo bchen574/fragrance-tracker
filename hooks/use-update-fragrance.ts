@@ -5,8 +5,11 @@ import {
   updateFragranceIdentity,
   updateFragranceReviews,
 } from "@/lib/fragrances"
-import type { Fragrance, ReviewUpdate } from "@/types/fragrance"
-import type { AccordSelection } from "@/types/accord"
+import type {
+  Fragrance,
+  FragranceAccord,
+  ReviewUpdate,
+} from "@/types/fragrance"
 
 export function useUpdateFragrance() {
   const queryClient = useQueryClient()
@@ -19,7 +22,7 @@ export function useUpdateFragrance() {
       identity,
     }: {
       fragranceId: number
-      accords: AccordSelection[]
+      accords: FragranceAccord[]
       characterIds: number[]
       reviews: ReviewUpdate[]
       identity?: Pick<Fragrance, "name" | "brand">

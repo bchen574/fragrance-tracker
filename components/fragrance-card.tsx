@@ -51,10 +51,7 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
                 variant="default"
                 className="bg-pink-50 text-gray-700 dark:bg-pink-500/7 dark:text-gray-300"
               >
-                {accord.name}{" "}
-                <span className="capitalize text-muted-foreground">
-                  · {accord.strength}
-                </span>
+                {accord.name}
               </Badge>
             ))
           : props.values.map((character) => (
