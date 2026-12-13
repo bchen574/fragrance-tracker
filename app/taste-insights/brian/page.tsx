@@ -161,7 +161,7 @@ export default function Page() {
       </div>
       <div className="flex-1">
         <h1 className="pb-5 text-lg">Preferences</h1>
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-4 md:flex-row lg:flex-row">
           <StatisticChartCard
             metric="Liked Accords"
             chartData={categoryChartData}
