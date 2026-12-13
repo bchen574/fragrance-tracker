@@ -3,18 +3,7 @@ import { CircleCheckIcon, Heart } from "lucide-react"
 import { useFragrances } from "@/hooks/use-fragrances"
 import { useAccords } from "@/hooks/use-accords"
 
-import { Bar, BarChart, XAxis, YAxis, LabelList } from "recharts"
-
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
-type ChartDataRow = {
-  name: string
-  count: number
-}
+import { StatisticChartCard } from "@/components/user-insights/statistics-card"
 
 function StatisticCard({ metric, value }: { metric: string; value: number }) {
   const iconDisplay =
@@ -39,57 +28,6 @@ function StatisticCard({ metric, value }: { metric: string; value: number }) {
   )
 }
 
-function StatisticChartCard({
-  metric,
-  chartData,
-}: {
-  metric: string
-  chartData: ChartDataRow[]
-}) {
-  const chartConfig = {
-    count: {
-      label: "Count",
-      color: "var(--chart-3)",
-    },
-  } satisfies ChartConfig
-
-  return (
-    <div className="flex-1 rounded-2xl border border-border bg-card p-4">
-      <h1 className="pb-3 text-muted-foreground">{metric}</h1>
-
-      <ChartContainer config={chartConfig} className="aspect-auto h-80 w-full">
-        <BarChart accessibilityLayer data={chartData} layout="vertical">
-          <XAxis type="number" hide />
-          <YAxis
-            dataKey="name"
-            type="category"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            width={100}
-            interval={0}
-            tick={{ fill: "var(--muted-foreground)" }}
-          />
-          <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-          <Bar
-            dataKey="count"
-            fill="var(--color-count)"
-            radius={6}
-            barSize={20}
-          >
-            <LabelList
-              dataKey="count"
-              position="right"
-              offset={8}
-              className="fill-foreground"
-              fontSize={12}
-            />
-          </Bar>
-        </BarChart>
-      </ChartContainer>
-    </div>
-  )
-}
 export default function Page() {
   const user = "Cathy"
   const { data: fragrances = [] } = useFragrances()
@@ -102,13 +40,19 @@ export default function Page() {
     fragrance.reviews?.some((review) => review.user === user && review.liked)
   )
 
+  const likedBrandsData = Object.entries(
+    likedFragrances
+      .map((fragrance) => fragrance.brand)
+      .reduce<Record<string, number>>((counts, brand) => {
+        counts[brand] = (counts[brand] ?? 0) + 1
+        return counts
+      }, {})
+  )
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count)
   const likedAccords = likedFragrances.flatMap(
     (likedFragrance) => likedFragrance.accords
   )
-
-  const likedAccordsUnique = [
-    ...new Set(likedAccords.map((accord) => accord.name)),
-  ]
 
   const accordCounts = likedAccords.reduce<Record<string, number>>(
     (acc, accord) => {
@@ -142,31 +86,50 @@ export default function Page() {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count)
 
-  console.log(accordsChartData)
+  const characterCounts = likedFragrances
+    .flatMap((fragrance) => fragrance.characters ?? [])
+    .reduce<Record<string, number>>((counts, character) => {
+      counts[character.name] = (counts[character.name] ?? 0) + 1
+      return counts
+    }, {})
+
+  const characterChartData = Object.entries(characterCounts)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count)
+
+  console.log(likedBrandsData)
 
   return (
-    <div className="flex w-full flex-col gap-8 px-4 pt-6 md:px-6">
+    <div className="flex w-full flex-col gap-6 px-4 pt-6 md:px-6">
       <div className="space-y-1">
         <h1 className="text-xl">Taste Insights</h1>
         <p className="text-muted-foreground">
           Explore your fragrance statistics, preferences and personal insights.
         </p>
       </div>
-      <div className="flex-1">
-        <h1 className="pb-5 text-lg">Engagement</h1>
-        <div className="flex gap-4">
-          <StatisticCard metric="tried" value={triedFragrances.length} />
-          <StatisticCard metric="liked" value={likedFragrances.length} />
+
+      <div className="flex flex-col gap-4 pb-8">
+        <div className="flex-1">
+          <h1 className="pb-5 text-lg">Engagement</h1>
+          <div className="flex gap-4">
+            <StatisticCard metric="tried" value={triedFragrances.length} />
+            <StatisticCard metric="liked" value={likedFragrances.length} />
+          </div>
         </div>
-      </div>
-      <div className="flex-1">
-        <h1 className="pb-5 text-lg">Preferences</h1>
-        <div className="flex gap-4">
-          <StatisticChartCard
-            metric="Liked Accords"
-            chartData={categoryChartData}
-          />
-          <StatisticChartCard metric="Accords" chartData={categoryChartData} />
+
+        <div>
+          <h1 className="pb-5 text-lg">Preferences</h1>
+          <div className="columns-1 gap-4 *:mb-4 md:columns-2">
+            <StatisticChartCard metric="Brands" chartData={likedBrandsData} />
+            <StatisticChartCard
+              metric="Accords"
+              chartData={categoryChartData}
+            />
+            <StatisticChartCard
+              metric="Characters"
+              chartData={characterChartData}
+            />
+          </div>
         </div>
       </div>
     </div>
