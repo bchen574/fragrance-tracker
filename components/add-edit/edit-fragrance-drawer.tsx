@@ -22,7 +22,6 @@ import type {
   Review,
   ReviewDrafts,
 } from "@/types/fragrance"
-import { getReviewUpdates } from "@/lib/fragrances"
 import { SquarePen, Trash2 } from "lucide-react"
 
 import { useDeleteFragrance } from "@/hooks/use-delete-fragrance"
@@ -121,7 +120,8 @@ export function EditFragranceDrawer({
             : undefined,
         accords: data.accords,
         characterIds: data.characters,
-        reviews: getReviewUpdates(data.reviews, reviews),
+        reviews: data.reviews,
+        existingReviews: reviews,
       },
       {
         onSuccess: () => {

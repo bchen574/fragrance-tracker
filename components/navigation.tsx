@@ -13,7 +13,7 @@ import { Flower, Flower2 } from "lucide-react"
 
 export function Navigation() {
   return (
-    <div className="bg-r sticky top-0 z-50 mx-4 flex w-full max-w-5xl flex-row items-center bg-background px-4 pt-4 pb-4 shadow-lg shadow-background md:px-6 lg:px-6">
+    <div className="bg-r sticky top-0 z-50 mx-4 flex w-full max-w-5xl items-center bg-background px-4 pt-4 pb-4 shadow-lg shadow-background md:px-6 lg:px-6">
       <NavigationMenu>
         <NavigationMenuList>
           <Flower2
@@ -22,13 +22,23 @@ export function Navigation() {
           ></Flower2>{" "}
           <span className="w-1"></span>
           <NavigationMenuItem>
-            <NavigationMenuLink>Fragrances</NavigationMenuLink>
+            <NavigationMenuLink render={<Link href="/" />}>
+              Fragrances
+            </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Scent Profile</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Taste Insights</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <NavigationMenuLink>Brian</NavigationMenuLink>
-              <NavigationMenuLink>Cathy</NavigationMenuLink>
+              <NavigationMenuLink
+                render={<Link href="/taste-insights/brian" />}
+              >
+                Brian
+              </NavigationMenuLink>
+              <NavigationMenuLink
+                render={<Link href="/taste-insights/cathy" />}
+              >
+                Cathy
+              </NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>

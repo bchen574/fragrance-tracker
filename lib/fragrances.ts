@@ -1,13 +1,9 @@
 import { supabase } from "./supabase"
-import {
-  defaultAccordStrength,
-  type AccordStrength,
-} from "@/types/accord"
+import { defaultAccordStrength, type AccordStrength } from "@/types/accord"
 import type {
   Fragrance,
   FragranceAccord,
   ReviewDrafts,
-  ReviewUpdate,
 } from "@/types/fragrance"
 
 export async function updateFragranceIdentity(
@@ -49,22 +45,6 @@ const reviewers = [
   { name: "Brian", id: 1 },
   { name: "Cathy", id: 2 },
 ] as const
-
-export function getReviewUpdates(
-  drafts: ReviewDrafts,
-  existingReviews: Fragrance["reviews"] = []
-): ReviewUpdate[] {
-  return reviewers
-    .filter(({ name }) => {
-      const { liked, text } = drafts[name]
-      return (
-        liked ||
-        text.trim() ||
-        existingReviews.some((review) => review.user === name)
-      )
-    })
-    .map(({ name, id }) => ({ user_id: id, ...drafts[name] }))
-}
 
 export class PartialFragranceSaveError extends Error {
   constructor(
@@ -114,7 +94,6 @@ export async function createFragrance({
   }
 
   const fragranceId: number = data.id
-  const reviewUpdates = getReviewUpdates(reviews)
 
   const updates: (() => Promise<void>)[] = []
   if (accords.length) {
@@ -123,9 +102,7 @@ export async function createFragrance({
   if (characterIds.length) {
     updates.push(() => updateFragranceCharacters(fragranceId, characterIds))
   }
-  if (reviewUpdates.length) {
-    updates.push(() => updateFragranceReviews(fragranceId, reviewUpdates))
-  }
+  updates.push(() => updateFragranceReviews(fragranceId, reviews))
 
   return saveFragranceDetails(fragranceId, updates)
 }
@@ -257,23 +234,32 @@ export async function updateFragranceCharacters(
 
 export async function updateFragranceReviews(
   fragranceId: number,
-  reviews: ReviewUpdate[]
+  drafts: ReviewDrafts,
+  existingReviews: Fragrance["reviews"] = []
 ) {
-  if (reviews.length === 0) return
+  const rows = reviewers.flatMap(({ name, id }) => {
+    const { text, liked } = drafts[name]
+    const hasExistingReview = existingReviews.some(
+      (review) => review.user === name
+    )
 
-  const { error } = await supabase.from("reviews").upsert(
-    reviews.map((review) => ({
-      fragrance_id: fragranceId,
-      user_id: review.user_id,
-      review: review.text,
-      like: review.liked,
-    })),
-    {
-      onConflict: "fragrance_id,user_id",
+    if (!liked && !text.trim() && !hasExistingReview) {
+      return []
     }
-  )
+
+    return [
+      { fragrance_id: fragranceId, user_id: id, review: text, like: liked },
+    ]
+  })
+
+  if (rows.length === 0) return
+
+  const { error } = await supabase.from("reviews").upsert(rows, {
+    onConflict: "fragrance_id,user_id",
+  })
 
   if (error) {
     throw new Error(`Could not save reviews. ${error.message}`)
   }
 }
+  

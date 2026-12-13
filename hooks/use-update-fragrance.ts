@@ -8,7 +8,7 @@ import {
 import type {
   Fragrance,
   FragranceAccord,
-  ReviewUpdate,
+  ReviewDrafts,
 } from "@/types/fragrance"
 
 export function useUpdateFragrance() {
@@ -19,17 +19,19 @@ export function useUpdateFragrance() {
       accords,
       characterIds,
       reviews,
+      existingReviews,
       identity,
     }: {
       fragranceId: number
       accords: FragranceAccord[]
       characterIds: number[]
-      reviews: ReviewUpdate[]
+      reviews: ReviewDrafts
+      existingReviews?: Fragrance["reviews"]
       identity?: Pick<Fragrance, "name" | "brand">
     }) => {
       await updateFragranceAccords(fragranceId, accords)
       await updateFragranceCharacters(fragranceId, characterIds)
-      await updateFragranceReviews(fragranceId, reviews)
+      await updateFragranceReviews(fragranceId, reviews, existingReviews)
       if (identity) await updateFragranceIdentity(fragranceId, identity)
     },
     onSuccess: () =>

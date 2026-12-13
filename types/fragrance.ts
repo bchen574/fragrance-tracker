@@ -26,7 +26,3 @@ export type ReviewDraft = {
 }
 
 export type ReviewDrafts = Record<"Brian" | "Cathy", ReviewDraft>
-
-export type ReviewUpdate = ReviewDraft & {
-  user_id: number
-}
