@@ -1,6 +1,6 @@
-import { supabase } from "./supabase"
+import { supabase } from "./client"
 
-import type { Accord, AccordCategory } from "../types/accord"
+import type { Accord, AccordCategory } from "../../types/accord"
 
 type AccordsRow = {
   id: number

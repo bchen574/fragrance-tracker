@@ -3,7 +3,7 @@ import {
   createFragrance,
   PartialFragranceSaveError,
   type CreateFragranceInput,
-} from "@/lib/fragrances"
+} from "@/lib/supabase/create-fragrance"
 
 export function useCreateFragrance() {
   const queryClient = useQueryClient()

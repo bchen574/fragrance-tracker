@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { deleteFragrance } from "@/lib/fragrances"
+import { deleteFragrance } from "@/lib/supabase/delete-fragrance"
 
 export function useDeleteFragrance() {
   const queryClient = useQueryClient()

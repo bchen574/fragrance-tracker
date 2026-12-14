@@ -4,7 +4,7 @@ import {
   updateFragranceCharacters,
   updateFragranceIdentity,
   updateFragranceReviews,
-} from "@/lib/fragrances"
+} from "@/lib/supabase/update-fragrance"
 import type {
   Fragrance,
   FragranceAccord,

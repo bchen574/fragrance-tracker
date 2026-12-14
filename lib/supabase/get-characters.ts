@@ -1,5 +1,5 @@
-import { Character } from "../types/character"
-import { supabase } from "./supabase"
+import { Character } from "../../types/character"
+import { supabase } from "./client"
 type CharactersRow = {
   id: number
   name: string

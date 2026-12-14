@@ -15,7 +15,7 @@ import { Separator } from "../ui/separator"
 
 import { Button } from "@/components/ui/button"
 
-import { useAccords } from "@/hooks/use-accords"
+import { useAccords } from "@/hooks/supabase/use-accords"
 import type {
   Fragrance,
   FragranceAccord,
@@ -24,11 +24,11 @@ import type {
 } from "@/types/fragrance"
 import { SquarePen, Trash2 } from "lucide-react"
 
-import { useDeleteFragrance } from "@/hooks/use-delete-fragrance"
-import { useUpdateFragrance } from "@/hooks/use-update-fragrance"
+import { useDeleteFragrance } from "@/hooks/supabase/use-delete-fragrance"
+import { useUpdateFragrance } from "@/hooks/supabase/use-update-fragrance"
 import { toast } from "sonner"
 
-import { useCharacters } from "@/hooks/use-characters"
+import { useCharacters } from "@/hooks/supabase/use-characters"
 import { EditFragranceComments } from "./edit-fragrance-reviews"
 import { EditFragranceIdentity } from "./edit-fragrance-identity"
 import {

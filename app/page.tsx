@@ -2,7 +2,7 @@
 
 import { FragranceList } from "@/components/fragrance-list"
 
-import { useFragrances } from "@/hooks/use-fragrances"
+import { useFragrances } from "@/hooks/supabase/use-fragrances"
 
 export default function Page() {
   const { data: fragrances = [] } = useFragrances()

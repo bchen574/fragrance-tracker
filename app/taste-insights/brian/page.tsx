@@ -1,7 +1,7 @@
 "use client"
 import { CircleCheckIcon, Heart } from "lucide-react"
-import { useFragrances } from "@/hooks/use-fragrances"
-import { useAccords } from "@/hooks/use-accords"
+import { useFragrances } from "@/hooks/supabase/use-fragrances"
+import { useAccords } from "@/hooks/supabase/use-accords"
 
 import { StatisticChartCard } from "@/components/user-insights/statistics-card"
 

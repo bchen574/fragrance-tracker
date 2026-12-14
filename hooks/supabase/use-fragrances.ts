@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { getFragrances } from "../lib/fragrances"
+import { getFragrances } from "../../lib/supabase/get-fragrances"
 
 export function useFragrances() {
   return useQuery({

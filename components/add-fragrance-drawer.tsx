@@ -22,13 +22,13 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useAccords } from "@/hooks/use-accords"
-import { useCharacters } from "@/hooks/use-characters"
-import { useCreateFragrance } from "@/hooks/use-create-fragrance"
+import { useAccords } from "@/hooks/supabase/use-accords"
+import { useCharacters } from "@/hooks/supabase/use-characters"
+import { useCreateFragrance } from "@/hooks/supabase/use-create-fragrance"
 import {
   PartialFragranceSaveError,
   type CreateFragranceInput,
-} from "@/lib/fragrances"
+} from "@/lib/supabase/create-fragrance"
 
 const detailFields = [
   { name: "name", label: "Name" },
