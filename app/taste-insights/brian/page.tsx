@@ -7,6 +7,7 @@ import { CircleCheckIcon, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { StatisticChartCard } from "@/components/user-insights/statistics-card"
+import { RefreshPersonalityDialog } from "@/components/user-insights/refresh-personality-dialog"
 
 // Query hooks
 import { useFragrances } from "@/hooks/supabase/use-fragrances"
@@ -155,16 +156,11 @@ export default function Page() {
                   {description}
                 </p>
 
-                <Button
-                  className="mt-4 w-fit text-muted-foreground"
-                  variant="outline"
-                  disabled={!canGenerate || generateAndSave.isPending}
-                  onClick={handleGeneratePersonality}
-                >
-                  {generateAndSave.isPending
-                    ? "Generating..."
-                    : "Refresh Personality"}
-                </Button>
+                <RefreshPersonalityDialog
+                  disabled={!canGenerate}
+                  isPending={generateAndSave.isPending}
+                  onConfirm={handleGeneratePersonality}
+                />
               </div>
             ) : personalityPending ? (
               <div className="min-h-100"></div>
@@ -200,7 +196,7 @@ export default function Page() {
         <section>
           <h2 className="pb-5 text-lg">Preferences</h2>
 
-          <div className="columns-1 gap-4 *:mb-4 md:columns-2">
+          <div className="columns-1 gap-4 *:mb-4 *:break-inside-avoid md:columns-2">
             <StatisticChartCard
               metric="Brands"
               chartData={likedBrandsChartData}
