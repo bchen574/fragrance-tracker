@@ -145,7 +145,7 @@ export default function Page() {
 
                 <div className="flex flex-wrap gap-2">
                   {tags?.map((tag: string) => (
-                    <Badge key={tag} variant="secondary">
+                    <Badge key={tag} variant="outline">
                       {tag}
                     </Badge>
                   ))}
@@ -154,9 +154,20 @@ export default function Page() {
                 <p className="pt-3 text-sm text-muted-foreground">
                   {description}
                 </p>
+
+                <Button
+                  className="mt-4 w-fit text-muted-foreground"
+                  variant="outline"
+                  disabled={!canGenerate || generateAndSave.isPending}
+                  onClick={handleGeneratePersonality}
+                >
+                  {generateAndSave.isPending
+                    ? "Generating..."
+                    : "Refresh Personality"}
+                </Button>
               </div>
             ) : personalityPending ? (
-              <span></span>
+              <span>z</span>
             ) : (
               <div className="space-y-4">
                 <p className="text-muted-foreground">Not yet generated.</p>
