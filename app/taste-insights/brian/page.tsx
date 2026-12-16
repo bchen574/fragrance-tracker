@@ -186,7 +186,7 @@ export default function Page() {
         <section>
           <h2 className="pb-5 text-lg">Preferences</h2>
 
-          <div className="columns-1 gap-4 *:mb-4 md:columns-2">
+          <div className="columns-1 gap-4 *:mb-4 *:break-inside-avoid md:columns-2">
             <StatisticChartCard
               metric="Brands"
               chartData={likedBrandsChartData}
