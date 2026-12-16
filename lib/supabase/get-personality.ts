@@ -1,19 +1,21 @@
 import { supabase } from "./client"
 
-export async function getPersonality(name: string) {
+import { Personality } from "@/lib/openai/generate-personality"
+
+export async function getPersonality(
+  name: string
+): Promise<Personality | null> {
   const { data, error } = await supabase
-    .from("personality _insight")
+    .from("personality_insight")
     .select(
       `
-        id,
-        created_at,
-        archetype,
-        tags,
-        description,
-        users (id,name)
-      `
+      archetype,
+      tags,
+      description,
+      users!inner ()
+    `
     )
-    .eq("user_id", name)
+    .eq("users.name", name)
     .maybeSingle()
 
   if (error) throw error

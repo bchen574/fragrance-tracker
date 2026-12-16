@@ -1,42 +1,80 @@
 "use client"
+
+// Icons
 import { CircleCheckIcon, Heart } from "lucide-react"
-import { useFragrances } from "@/hooks/supabase/use-fragrances"
-import { useAccords } from "@/hooks/supabase/use-accords"
-import { useGetPersonality } from "../../../hooks/supabase/use-get-personality"
+
+// UI components
 import { Button } from "@/components/ui/button"
-import { generatePersonality } from "@/lib/openai/generate-personality"
-
+import { Badge } from "@/components/ui/badge"
 import { StatisticChartCard } from "@/components/user-insights/statistics-card"
-import { savePersonality } from "@/lib/supabase/save-personality"
-import { useSavePersonality } from "@/hooks/supabase/use-save-personality"
 
-function StatisticCard({ metric, value }: { metric: string; value: number }) {
+// Query hooks
+import { useFragrances } from "@/hooks/supabase/use-fragrances"
+import { useGetPersonality } from "@/hooks/supabase/use-get-personality"
+import { useGetLikedBrands } from "@/hooks/supabase/use-liked-brands"
+import { useGetLikedAccordCategories } from "@/hooks/supabase/use-liked-accord-categories"
+
+// Mutation hooks
+import { useGenerateAndSavePersonality } from "@/hooks/supabase/use-generate-save-personality"
+
+// ─────────────────────────────────────
+// Local components
+// ─────────────────────────────────────
+
+// Displays an individual engagement metric.
+function StatisticCard({
+  metric,
+  value,
+}: {
+  metric: "tried" | "liked"
+  value: number
+}) {
   const iconDisplay =
-    metric === "tried" ? (
-      <CircleCheckIcon size={16} />
-    ) : metric === "liked" ? (
-      <Heart size={16} />
-    ) : null
+    metric === "tried" ? <CircleCheckIcon size={16} /> : <Heart size={16} />
 
-  const titleLabel =
-    metric === "tried" ? "Tried" : metric === "liked" ? "Liked" : null
+  const titleLabel = metric === "tried" ? "Tried" : "Liked"
 
   return (
     <div className="flex-1 rounded-2xl border border-border bg-card p-4">
       <div className="flex justify-between">
-        <h1 className="text-muted-foreground">{titleLabel}</h1>
+        <p className="text-muted-foreground">{titleLabel}</p>
 
         <div className="rounded-md bg-mauve-700 p-2">{iconDisplay}</div>
       </div>
+
       <p className="text-3xl font-light">{value}</p>
     </div>
   )
 }
 
+// ─────────────────────────────────────
+// Taste Insights page
+// ─────────────────────────────────────
+
 export default function Page() {
   const user = "Cathy"
+
+  // ── Data fetching ──────────────────
+  // Retrieve fragrances, preference statistics, and saved personality.
+
   const { data: fragrances = [] } = useFragrances()
-  const { data: allAccords = [] } = useAccords()
+
+  const { data: likedBrandsData = [], isSuccess: isBrandsReady } =
+    useGetLikedBrands(user)
+
+  const { data: likedAccordCategoriesData = [], isSuccess: isAccordsReady } =
+    useGetLikedAccordCategories(user)
+
+  const { data: personality } = useGetPersonality(user)
+
+  // ── Mutations ──────────────────────
+  // Generate a personality through OpenAI and save it to Supabase.
+
+  const generateAndSave = useGenerateAndSavePersonality()
+
+  // ── Engagement statistics ──────────
+  // Derive tried and liked fragrances from the user's reviews.
+
   const triedFragrances = fragrances.filter((fragrance) =>
     fragrance.reviews?.some((review) => review.user === user)
   )
@@ -45,67 +83,46 @@ export default function Page() {
     fragrance.reviews?.some((review) => review.user === user && review.liked)
   )
 
-  const likedBrandsData = Object.entries(
-    likedFragrances
-      .map((fragrance) => fragrance.brand)
-      .reduce<Record<string, number>>((counts, brand) => {
-        counts[brand] = (counts[brand] ?? 0) + 1
-        return counts
-      }, {})
-  )
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count)
-  const likedAccords = likedFragrances.flatMap(
-    (likedFragrance) => likedFragrance.accords
-  )
+  // ── Chart data ─────────────────────
+  // Transform query results into the chart component's expected format.
 
-  const accordCounts = likedAccords.reduce<Record<string, number>>(
-    (acc, accord) => {
-      acc[accord.name] = (acc[accord.name] ?? 0) + 1
-      return acc
-    },
-    {}
-  )
+  const likedBrandsChartData = likedBrandsData.map(({ brand, count }) => ({
+    name: brand,
+    count,
+  }))
 
-  const accordsChartData = Object.entries(accordCounts)
-    .map(([name, count]) => ({
-      name: name,
-      count: count,
-    }))
-    .sort((a, b) => b.count - a.count)
+  // ── Personality generation ─────────
+  // Prepare AI input and determine whether generation is available.
 
-  const categoryCounts = accordsChartData.reduce<Record<string, number>>(
-    (acc, item) => {
-      const category =
-        allAccords.find((accord) => accord.name === item.name)?.category ??
-        "Other"
+  const input = {
+    likedBrandsData,
+    likedAccordCategoriesData,
+  }
 
-      acc[category] = (acc[category] ?? 0) + item.count
+  const canGenerate =
+    isBrandsReady &&
+    isAccordsReady &&
+    likedBrandsData.length > 0 &&
+    likedAccordCategoriesData.length > 0
 
-      return acc
-    },
-    {}
-  )
-
-  const categoryChartData = Object.entries(categoryCounts)
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count)
-
-  const characterCounts = likedFragrances
-    .flatMap((fragrance) => fragrance.characters ?? [])
-    .reduce<Record<string, number>>((counts, character) => {
-      counts[character.name] = (counts[character.name] ?? 0) + 1
-      return counts
-    }, {})
-
-  const characterChartData = Object.entries(characterCounts)
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count)
-
-  const { data: personality } = useGetPersonality(user)
   const { archetype, tags, description } = personality ?? {}
 
-  console.log(likedBrandsData)
+  // ── Event handlers ─────────────────
+  // Trigger the generation and saving mutation.
+
+  function handleGeneratePersonality() {
+    console.log("1. Mutation arguments:", {
+      userName: user,
+      input,
+    })
+
+    generateAndSave.mutate({
+      userName: user,
+      input,
+    })
+  }
+
+  // ── Page layout ────────────────────
 
   return (
     <main className="flex w-full flex-col gap-6 px-4 pt-6 md:px-6">
@@ -114,48 +131,70 @@ export default function Page() {
       </header>
 
       <div className="flex flex-col gap-4 pb-8">
+        {/* Fragrance profile */}
         <section className="flex-1">
           <h2 className="pb-5 text-lg">Fragrance Profile</h2>
-          <span className="flex flex-col gap-4">
-            <div className="flex-1 rounded-2xl border border-border bg-card p-4">
-              {personality ? (
-                <span>
-                  <h1 className="pb-3 text-muted-foreground">Archetype</h1>
-                  <p className="text-muted-foreground">{archetype}</p>
-                  <p className="text-muted-foreground">{tags}</p>
-                  <p className="text-muted-foreground">{description}</p>
-                </span>
-              ) : (
-                <div className="space-y-4">
-                  <p className="text-muted-foreground">No personality found</p>
-                  <Button onClick={() => generatePersonality(user)}>
-                    Generate Personality
-                  </Button>
+
+          <div className="rounded-2xl border border-border bg-card p-4">
+            {personality ? (
+              <div className="flex flex-col gap-2">
+                <h3 className="pb-3 text-muted-foreground">Archetype</h3>
+
+                <p className="text-2xl">{archetype}</p>
+
+                <div className="flex flex-wrap gap-2">
+                  {tags?.map((tag: string) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag}
+                    </Badge>
+                  ))}
                 </div>
-              )}
-            </div>
-          </span>
+
+                <p className="pt-3 text-sm text-muted-foreground">
+                  {description}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-muted-foreground">Not yet generated.</p>
+
+                <Button
+                  disabled={!canGenerate || generateAndSave.isPending}
+                  onClick={handleGeneratePersonality}
+                >
+                  {generateAndSave.isPending
+                    ? "Generating..."
+                    : "Generate Personality"}
+                </Button>
+              </div>
+            )}
+          </div>
         </section>
 
+        {/* Engagement statistics */}
         <section className="flex-1">
           <h2 className="pb-5 text-lg">Engagement</h2>
+
           <div className="flex gap-4">
             <StatisticCard metric="tried" value={triedFragrances.length} />
+
             <StatisticCard metric="liked" value={likedFragrances.length} />
           </div>
         </section>
 
+        {/* Preference charts */}
         <section>
           <h2 className="pb-5 text-lg">Preferences</h2>
+
           <div className="columns-1 gap-4 *:mb-4 md:columns-2">
-            <StatisticChartCard metric="Brands" chartData={likedBrandsData} />
+            <StatisticChartCard
+              metric="Brands"
+              chartData={likedBrandsChartData}
+            />
+
             <StatisticChartCard
               metric="Accords"
-              chartData={categoryChartData}
-            />
-            <StatisticChartCard
-              metric="Characters"
-              chartData={characterChartData}
+              chartData={likedAccordCategoriesData}
             />
           </div>
         </section>
