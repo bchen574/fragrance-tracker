@@ -65,7 +65,8 @@ export default function Page() {
   const { data: likedAccordCategoriesData = [], isSuccess: isAccordsReady } =
     useGetLikedAccordCategories(user)
 
-  const { data: personality } = useGetPersonality(user)
+  const { data: personality, isPending: personalityPending } =
+    useGetPersonality(user)
 
   // ── Mutations ──────────────────────
   // Generate a personality through OpenAI and save it to Supabase.
@@ -154,6 +155,8 @@ export default function Page() {
                   {description}
                 </p>
               </div>
+            ) : personalityPending ? (
+              <span></span>
             ) : (
               <div className="space-y-4">
                 <p className="text-muted-foreground">Not yet generated.</p>
