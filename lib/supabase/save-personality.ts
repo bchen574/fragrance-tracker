@@ -2,12 +2,15 @@ import { PersonalitySchema } from "@/lib/openai/generate-personality"
 import { z } from "zod"
 import { supabase } from "./client"
 
-type Personality = z.infer<typeof PersonalitySchema>
+export type Personality = z.infer<typeof PersonalitySchema>
 
-export async function savePersonality(
-  userId: number,
+export async function savePersonality({
+  userId,
+  personality,
+}: {
+  userId: string
   personality: Personality
-) {
+}) {
   const { data, error } = await supabase
     .from("personality_insights")
     .upsert(

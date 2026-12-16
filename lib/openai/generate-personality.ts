@@ -7,6 +7,7 @@ import { z } from "zod"
 import { zodTextFormat } from "openai/helpers/zod"
 
 export type PersonalityInput = string
+export type Personality = z.infer<typeof PersonalitySchema>
 
 export const PersonalitySchema = z.object({
   archetype: z.string(),

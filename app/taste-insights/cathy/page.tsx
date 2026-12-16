@@ -2,8 +2,13 @@
 import { CircleCheckIcon, Heart } from "lucide-react"
 import { useFragrances } from "@/hooks/supabase/use-fragrances"
 import { useAccords } from "@/hooks/supabase/use-accords"
+import { useGetPersonality } from "../../../hooks/supabase/use-get-personality"
+import { Button } from "@/components/ui/button"
+import { generatePersonality } from "@/lib/openai/generate-personality"
 
 import { StatisticChartCard } from "@/components/user-insights/statistics-card"
+import { savePersonality } from "@/lib/supabase/save-personality"
+import { useSavePersonality } from "@/hooks/supabase/use-save-personality"
 
 function StatisticCard({ metric, value }: { metric: string; value: number }) {
   const iconDisplay =
@@ -97,28 +102,60 @@ export default function Page() {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count)
 
+  const { data: personality } = useGetPersonality(user)
+  const { archetype, tags, description } = personality ?? {}
+
   console.log(likedBrandsData)
 
+  async function refreshPersonality() {
+    const generatedPersonality = await generatePersonality(user)
+
+    useSavePersonality({
+      userId: user,
+      personality: generatedPersonality,
+    })
+  }
+
   return (
-    <div className="flex w-full flex-col gap-6 px-4 pt-6 md:px-6">
-      <div className="space-y-1">
+    <main className="flex w-full flex-col gap-6 px-4 pt-6 md:px-6">
+      <header className="space-y-1">
         <h1 className="text-xl">Taste Insights</h1>
-        <p className="text-muted-foreground">
-          Explore your fragrance statistics, preferences and personal insights.
-        </p>
-      </div>
+      </header>
 
       <div className="flex flex-col gap-4 pb-8">
-        <div className="flex-1">
-          <h1 className="pb-5 text-lg">Engagement</h1>
+        <section className="flex-1">
+          <h2 className="pb-5 text-lg">Fragrance Profile</h2>
+          <span className="flex flex-col gap-4">
+            <div className="flex-1 rounded-2xl border border-border bg-card p-4">
+              {personality ? (
+                <span>
+                  <h1 className="pb-3 text-muted-foreground">Archetype</h1>
+                  <p className="text-muted-foreground">{archetype}</p>
+                  <p className="text-muted-foreground">{tags}</p>
+                  <p className="text-muted-foreground">{description}</p>
+                </span>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-muted-foreground">No personality found</p>
+                  <Button onClick={() => generatePersonality(user)}>
+                    Generate Personality
+                  </Button>
+                </div>
+              )}
+            </div>
+          </span>
+        </section>
+
+        <section className="flex-1">
+          <h2 className="pb-5 text-lg">Engagement</h2>
           <div className="flex gap-4">
             <StatisticCard metric="tried" value={triedFragrances.length} />
             <StatisticCard metric="liked" value={likedFragrances.length} />
           </div>
-        </div>
+        </section>
 
-        <div>
-          <h1 className="pb-5 text-lg">Preferences</h1>
+        <section>
+          <h2 className="pb-5 text-lg">Preferences</h2>
           <div className="columns-1 gap-4 *:mb-4 md:columns-2">
             <StatisticChartCard metric="Brands" chartData={likedBrandsData} />
             <StatisticChartCard
@@ -130,8 +167,8 @@ export default function Page() {
               chartData={characterChartData}
             />
           </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   )
 }
