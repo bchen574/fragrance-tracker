@@ -129,7 +129,7 @@ export default function Page() {
   return (
     <main className="flex w-full flex-col gap-6 px-4 pt-6 md:px-6">
       <header className="space-y-1">
-        <h1 className="text-xl">Taste Insights</h1>
+        <h1 className="text-xl">{user}&apos;s Taste Insights</h1>
       </header>
 
       <div className="flex flex-col gap-4 pb-8">
