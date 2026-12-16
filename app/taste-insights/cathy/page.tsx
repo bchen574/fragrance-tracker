@@ -167,7 +167,7 @@ export default function Page() {
                 </Button>
               </div>
             ) : personalityPending ? (
-              <span>z</span>
+              <div className="min-h-100"></div>
             ) : (
               <div className="space-y-4">
                 <p className="text-muted-foreground">Not yet generated.</p>

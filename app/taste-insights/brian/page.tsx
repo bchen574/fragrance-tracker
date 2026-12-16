@@ -65,7 +65,8 @@ export default function Page() {
   const { data: likedAccordCategoriesData = [], isSuccess: isAccordsReady } =
     useGetLikedAccordCategories(user)
 
-  const { data: personality } = useGetPersonality(user)
+  const { data: personality, isPending: personalityPending } =
+    useGetPersonality(user)
 
   // ── Mutations ──────────────────────
   // Generate a personality through OpenAI and save it to Supabase.
@@ -144,7 +145,7 @@ export default function Page() {
 
                 <div className="flex flex-wrap gap-2">
                   {tags?.map((tag: string) => (
-                    <Badge key={tag} variant="secondary">
+                    <Badge key={tag} variant="outline">
                       {tag}
                     </Badge>
                   ))}
@@ -153,7 +154,20 @@ export default function Page() {
                 <p className="pt-3 text-sm text-muted-foreground">
                   {description}
                 </p>
+
+                <Button
+                  className="mt-4 w-fit text-muted-foreground"
+                  variant="outline"
+                  disabled={!canGenerate || generateAndSave.isPending}
+                  onClick={handleGeneratePersonality}
+                >
+                  {generateAndSave.isPending
+                    ? "Generating..."
+                    : "Refresh Personality"}
+                </Button>
               </div>
+            ) : personalityPending ? (
+              <div className="min-h-100"></div>
             ) : (
               <div className="space-y-4">
                 <p className="text-muted-foreground">Not yet generated.</p>
@@ -186,7 +200,7 @@ export default function Page() {
         <section>
           <h2 className="pb-5 text-lg">Preferences</h2>
 
-          <div className="columns-1 gap-4 *:mb-4 *:break-inside-avoid md:columns-2">
+          <div className="columns-1 gap-4 *:mb-4 md:columns-2">
             <StatisticChartCard
               metric="Brands"
               chartData={likedBrandsChartData}
