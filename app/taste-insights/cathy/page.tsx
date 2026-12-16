@@ -107,15 +107,6 @@ export default function Page() {
 
   console.log(likedBrandsData)
 
-  async function refreshPersonality() {
-    const generatedPersonality = await generatePersonality(user)
-
-    useSavePersonality({
-      userId: user,
-      personality: generatedPersonality,
-    })
-  }
-
   return (
     <main className="flex w-full flex-col gap-6 px-4 pt-6 md:px-6">
       <header className="space-y-1">
