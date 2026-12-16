@@ -140,9 +140,7 @@ export default function Page() {
           <div className="rounded-2xl border border-border bg-card p-4">
             {personality ? (
               <div className="flex flex-col gap-2">
-                <h3 className="pb-3 text-muted-foreground">Archetype</h3>
-
-                <p className="text-2xl">{archetype}</p>
+                <p className="text-xl">{archetype}</p>
 
                 <div className="flex flex-wrap gap-2">
                   {tags?.map((tag: string) => (

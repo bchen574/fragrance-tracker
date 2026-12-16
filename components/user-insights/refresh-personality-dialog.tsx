@@ -33,7 +33,7 @@ export function RefreshPersonalityDialog({
           />
         }
       >
-        {isPending ? "Generating..." : "Refresh Personality"}
+        {isPending ? "Generating..." : "Refresh Analysis"}
       </DialogTrigger>
 
       <DialogContent className="z-100">
