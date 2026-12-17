@@ -167,7 +167,9 @@ export default function Page() {
                       ))}
                     </div>
 
-                    <ReactMarkdown>{description}</ReactMarkdown>
+                    <div className="mt-2 leading-relaxed [&_a]:text-xs [&_a]:text-muted-foreground [&_a]:underline [&_a:hover]:text-foreground [&_p]:mb-4 [&_p]:text-sm [&_p]:text-foreground/80 [&_p:last-child]:mb-0">
+                      <ReactMarkdown>{description}</ReactMarkdown>
+                    </div>
                     <RefreshPersonalityDialog
                       disabled={!canGenerate}
                       isPending={generateAndSave.isPending}
