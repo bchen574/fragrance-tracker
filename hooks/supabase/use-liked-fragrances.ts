@@ -1,7 +1,7 @@
 import { supabase } from "../../lib/supabase/client"
 import { useQuery } from "@tanstack/react-query"
 
-type LikedFragrance = {
+export type LikedFragrance = {
   name: string
   brand: string
 }
