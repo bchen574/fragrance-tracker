@@ -155,6 +155,13 @@ Writing style:
 - Do not treat infrequent accords as disliked accords.
 - Do not invent fragrance or brand information.
 - Separate paragraphs using two newline characters.
+
+When referencing web research:
+- Use compact numbered inline citations.
+- Avoid displaying raw URLs or domain names
+  within the description.
+- Associate each citation with its source.
+- Maintain a natural editorial reading experience.
 `
 
   console.log("Personality input:", JSON.stringify(input, null, 2))
@@ -163,6 +170,14 @@ Writing style:
     reasoning: {
       effort: "medium",
     },
+    tools: [
+      {
+        type: "web_search",
+        search_context_size: "medium",
+      },
+    ],
+
+    tool_choice: "auto",
     instructions,
     input: JSON.stringify(input),
     text: {

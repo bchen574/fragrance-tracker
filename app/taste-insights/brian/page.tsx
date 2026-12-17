@@ -3,6 +3,8 @@
 // Icons
 import { CircleCheckIcon, Heart } from "lucide-react"
 
+import ReactMarkdown from "react-markdown"
+
 // UI components
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -165,10 +167,7 @@ export default function Page() {
                       ))}
                     </div>
 
-                    <p className="pt-3 text-sm whitespace-pre-line text-muted-foreground">
-                      {description}
-                    </p>
-
+                    <ReactMarkdown>{description}</ReactMarkdown>
                     <RefreshPersonalityDialog
                       disabled={!canGenerate}
                       isPending={generateAndSave.isPending}
