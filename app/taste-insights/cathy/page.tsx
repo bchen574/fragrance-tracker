@@ -143,77 +143,68 @@ export default function Page() {
       </header>
 
       <div className="flex flex-col gap-4 pb-8">
-        {/* Fragrance profile */}
-        <section className="flex-1">
-          <h2 className="pb-5 text-lg">Fragrance Profile</h2>
-
-          <div className="rounded-2xl border border-border bg-card p-4">
-            {personality ? (
-              <div className="flex flex-col gap-2">
-                <p className="pb-2 text-xl">{archetype}</p>
-
-                <div className="flex flex-wrap gap-2">
-                  {tags?.map((tag: string) => (
-                    <Badge key={tag} variant="outline">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-
-                <p className="pt-3 text-sm whitespace-pre-line text-muted-foreground">
-                  {description}
-                </p>
-
-                <RefreshPersonalityDialog
-                  disabled={!canGenerate}
-                  isPending={generateAndSave.isPending}
-                  onConfirm={handleGeneratePersonality}
-                />
-              </div>
-            ) : personalityPending ? (
-              <div className="min-h-100"></div>
-            ) : (
-              <div className="space-y-4">
-                <p className="text-muted-foreground">Not yet generated.</p>
-
-                <Button
-                  disabled={!canGenerate || generateAndSave.isPending}
-                  onClick={handleGeneratePersonality}
-                >
-                  {generateAndSave.isPending
-                    ? "Generating..."
-                    : "Generate Personality"}
-                </Button>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Engagement statistics */}
-        <section className="flex-1">
-          <h2 className="pb-5 text-lg">Engagement</h2>
-
-          <div className="flex gap-4">
-            <StatisticCard metric="tried" value={triedFragrances.length} />
-
-            <StatisticCard metric="liked" value={likedFragrances.length} />
-          </div>
-        </section>
-
         {/* Preference charts */}
         <section>
-          <h2 className="pb-5 text-lg">Preferences</h2>
-
           <div className="columns-1 gap-4 *:mb-4 *:break-inside-avoid md:columns-2">
-            <StatisticChartCard
-              metric="Brands"
-              chartData={likedBrandsChartData}
-            />
+            <section className="flex-1">
+              <div className="rounded-2xl border border-border bg-card p-4">
+                {personality ? (
+                  <div className="flex flex-col gap-2">
+                    <p className="pb-2 text-xl">{archetype}</p>
 
-            <StatisticChartCard
-              metric="Accords"
-              chartData={likedAccordCategoriesData}
-            />
+                    <div className="flex flex-wrap gap-2">
+                      {tags?.map((tag: string) => (
+                        <Badge key={tag} variant="outline">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+
+                    <p className="pt-3 text-sm whitespace-pre-line text-muted-foreground">
+                      {description}
+                    </p>
+
+                    <RefreshPersonalityDialog
+                      disabled={!canGenerate}
+                      isPending={generateAndSave.isPending}
+                      onConfirm={handleGeneratePersonality}
+                    />
+                  </div>
+                ) : personalityPending ? (
+                  <div className="min-h-100"></div>
+                ) : (
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground">Not yet generated.</p>
+
+                    <Button
+                      disabled={!canGenerate || generateAndSave.isPending}
+                      onClick={handleGeneratePersonality}
+                    >
+                      {generateAndSave.isPending
+                        ? "Generating..."
+                        : "Generate Personality"}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </section>
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-row gap-4">
+                <StatisticCard metric="tried" value={triedFragrances.length} />
+
+                <StatisticCard metric="liked" value={likedFragrances.length} />
+              </div>
+
+              <StatisticChartCard
+                metric="Brands"
+                chartData={likedBrandsChartData}
+              />
+
+              <StatisticChartCard
+                metric="Accords"
+                chartData={likedAccordCategoriesData}
+              />
+            </div>
           </div>
         </section>
       </div>
