@@ -17,6 +17,8 @@ import { useGetLikedAccordCategories } from "@/hooks/supabase/use-liked-accord-c
 
 // Mutation hooks
 import { useGenerateAndSavePersonality } from "@/hooks/supabase/use-generate-save-personality"
+import { useGetLikedFragrances } from "@/hooks/supabase/use-liked-fragrances"
+import { useGetLikedAccords } from "@/hooks/supabase/use-liked-accords"
 
 // ─────────────────────────────────────
 // Local components
@@ -63,8 +65,16 @@ export default function Page() {
   const { data: likedBrandsData = [], isSuccess: isBrandsReady } =
     useGetLikedBrands(user)
 
-  const { data: likedAccordCategoriesData = [], isSuccess: isAccordsReady } =
-    useGetLikedAccordCategories(user)
+  const { data: likedAccords = [], isSuccess: isAccordsReady } =
+    useGetLikedAccords(user)
+
+  const {
+    data: likedAccordCategoriesData = [],
+    isSuccess: isAccordsCatgoriesReady,
+  } = useGetLikedAccordCategories(user)
+
+  const { data: likedFragrances = [], isSuccess: isLikedReady } =
+    useGetLikedFragrances(user)
 
   const { data: personality, isPending: personalityPending } =
     useGetPersonality(user)
@@ -81,10 +91,6 @@ export default function Page() {
     fragrance.reviews?.some((review) => review.user === user)
   )
 
-  const likedFragrances = fragrances.filter((fragrance) =>
-    fragrance.reviews?.some((review) => review.user === user && review.liked)
-  )
-
   // ── Chart data ─────────────────────
   // Transform query results into the chart component's expected format.
 
@@ -99,11 +105,15 @@ export default function Page() {
   const input = {
     likedBrandsData,
     likedAccordCategoriesData,
+    likedFragrances,
+    likedAccords,
   }
 
   const canGenerate =
     isBrandsReady &&
+    isAccordsCatgoriesReady &&
     isAccordsReady &&
+    isLikedReady &&
     likedBrandsData.length > 0 &&
     likedAccordCategoriesData.length > 0
 
@@ -120,7 +130,7 @@ export default function Page() {
 
     generateAndSave.mutate({
       userName: user,
-      input,
+      input: input,
     })
   }
 
