@@ -111,6 +111,32 @@ Generate:
 - A description of 180–230 words across three paragraphs,
   corresponding to the three areas above.
 
+  Prioritize the input data in the following order:
+
+1. Individual liked fragrances
+   Use your knowledge of their compositions, creative
+   direction, overall character, and positioning as
+   the primary basis for understanding the user's taste.
+
+2. Fragrance brands
+   Consider their creative philosophy, cultural identity,
+   aesthetic direction, and approach to perfumery.
+
+3. Individual accords
+   Use these to support or refine observations derived
+   from the actual fragrances.
+
+4. Accord categories
+   Use these only as supplementary statistical context.
+
+Do not build the analysis around the highest-frequency
+accord or category.
+
+Accord categories are database classifications, not
+descriptions of the user's personality or aesthetic.
+Do not directly translate category names into personality
+traits, archetypes, or aesthetic descriptions.
+
 Writing style:
 - Write directly to the user in the second person.
 - Sound like an informed fragrance consultant.
