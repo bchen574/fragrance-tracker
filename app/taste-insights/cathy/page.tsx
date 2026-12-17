@@ -143,6 +143,11 @@ export default function Page() {
       </header>
 
       <div className="flex flex-col gap-4 pb-8">
+        <div className="flex flex-row gap-4">
+          <StatisticCard metric="tried" value={triedFragrances.length} />
+
+          <StatisticCard metric="liked" value={likedFragrances.length} />
+        </div>
         {/* Preference charts */}
         <section>
           <div className="columns-1 gap-4 *:mb-4 *:break-inside-avoid md:columns-2">
@@ -188,23 +193,16 @@ export default function Page() {
                 )}
               </div>
             </section>
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-row gap-4">
-                <StatisticCard metric="tried" value={triedFragrances.length} />
 
-                <StatisticCard metric="liked" value={likedFragrances.length} />
-              </div>
+            <StatisticChartCard
+              metric="Brands"
+              chartData={likedBrandsChartData}
+            />
 
-              <StatisticChartCard
-                metric="Brands"
-                chartData={likedBrandsChartData}
-              />
-
-              <StatisticChartCard
-                metric="Accords"
-                chartData={likedAccordCategoriesData}
-              />
-            </div>
+            <StatisticChartCard
+              metric="Accords"
+              chartData={likedAccordCategoriesData}
+            />
           </div>
         </section>
       </div>
