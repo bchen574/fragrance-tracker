@@ -27,7 +27,9 @@ export function Navigation() {
             </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Taste Insights</NavigationMenuTrigger>
+            <NavigationMenuTrigger className="font-normal">
+              Taste Insights
+            </NavigationMenuTrigger>
             <NavigationMenuContent>
               <NavigationMenuLink
                 render={<Link href="/taste-insights/brian" />}
