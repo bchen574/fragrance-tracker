@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { StatisticChartCard } from "@/components/user-insights/statistics-card"
 import { RefreshPersonalityDialog } from "@/components/user-insights/refresh-personality-dialog"
+import { StatisticCard } from "@/components/statistic-card"
 
 // Query hooks
 import { useFragrances } from "@/hooks/supabase/use-fragrances"
@@ -21,36 +22,6 @@ import { useGetLikedAccordCategories } from "@/hooks/supabase/use-liked-accord-c
 import { useGenerateAndSavePersonality } from "@/hooks/supabase/use-generate-save-personality"
 import { useGetLikedFragrances } from "@/hooks/supabase/use-liked-fragrances"
 import { useGetLikedAccords } from "@/hooks/supabase/use-liked-accords"
-
-// ─────────────────────────────────────
-// Local components
-// ─────────────────────────────────────
-
-// Displays an individual engagement metric.
-function StatisticCard({
-  metric,
-  value,
-}: {
-  metric: "tried" | "liked"
-  value: number
-}) {
-  const iconDisplay =
-    metric === "tried" ? <CircleCheckIcon size={16} /> : <Heart size={16} />
-
-  const titleLabel = metric === "tried" ? "Tried" : "Liked"
-
-  return (
-    <div className="flex-1 rounded-2xl border border-border bg-card p-4">
-      <div className="flex justify-between">
-        <p className="text-muted-foreground">{titleLabel}</p>
-
-        <div className="rounded-md bg-mauve-700 p-2">{iconDisplay}</div>
-      </div>
-
-      <p className="text-3xl font-light">{value}</p>
-    </div>
-  )
-}
 
 // ─────────────────────────────────────
 // Taste Insights page

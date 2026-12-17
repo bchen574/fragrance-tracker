@@ -82,22 +82,24 @@ export function FragranceList({ fragrances }: { fragrances: Fragrance[] }) {
     <div className="flex w-full max-w-5xl flex-col gap-4 p-4 md:px-6 lg:px-6">
       <div className="flex flex-row flex-wrap gap-2">
         <Toggle
+          className="bg-card"
           variant="outline"
           size="sm"
           pressed={activeFilters.likedBy?.includes("Brian") ?? false}
           onPressedChange={() => toggleLikedBy("Brian")}
         >
-          <Heart className="group-aria-pressed/toggle:fill-foreground" />
+          <Heart className="group-aria-pressed/toggle:fill-primary group-aria-pressed/toggle:stroke-primary" />
           Liked by Brian
         </Toggle>
 
         <Toggle
+          className="bg-card"
           variant="outline"
           size="sm"
           pressed={activeFilters.likedBy?.includes("Cathy") ?? false}
           onPressedChange={() => toggleLikedBy("Cathy")}
         >
-          <Heart className="group-aria-pressed/toggle:fill-foreground" />
+          <Heart className="group-aria-pressed/toggle:fill-primary group-aria-pressed/toggle:stroke-primary" />
           Liked by Cathy
         </Toggle>
 
