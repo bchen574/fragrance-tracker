@@ -25,18 +25,16 @@ export function StatisticChartCard({
       <h1 className="pb-3 text-muted-foreground">{metric}</h1>
       <Table>
         <TableHeader>
-          <TableRow>
-            <TableHead className="w-full text-muted-foreground">Name</TableHead>
-            <TableHead className="text-right text-muted-foreground">
-              Liked
-            </TableHead>
+          <TableRow className="*:text-xs *:text-muted-foreground/70">
+            <TableHead className="w-full">Name</TableHead>
+            <TableHead className="text-right">Liked</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {chartData.map(({ name, count }) => (
             <TableRow key={name}>
-              <TableCell className="font-medium">{name}</TableCell>
-              <TableCell className="text-right">{count}</TableCell>
+              <TableCell className="text-xs font-light">{name}</TableCell>
+              <TableCell className="text-right text-xs">{count}</TableCell>
             </TableRow>
           ))}
         </TableBody>
