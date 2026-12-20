@@ -17,7 +17,7 @@ export function StatisticCard({
       <div className="flex justify-between">
         <p className="text-muted-foreground">{titleLabel}</p>
 
-        <div className="*: rounded-md bg-primary/15 p-2 *:text-primary">
+        <div className="bg-primary/15 p-2 *:rounded-md *:text-primary">
           {iconDisplay}
         </div>
       </div>

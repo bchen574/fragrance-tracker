@@ -1,8 +1,5 @@
 "use client"
 
-// Icons
-import { CircleCheckIcon, Heart } from "lucide-react"
-
 import ReactMarkdown from "react-markdown"
 
 // UI components
@@ -15,13 +12,15 @@ import { StatisticCard } from "@/components/user-insights/statistic-card"
 // Query hooks
 import { useFragrances } from "@/hooks/supabase/use-fragrances"
 import { useGetPersonality } from "@/hooks/supabase/use-get-personality"
-import { useGetLikedBrands } from "@/hooks/supabase/use-liked-brands"
-import { useGetLikedAccordCategories } from "@/hooks/supabase/use-liked-accord-categories"
+import {
+  useLikedAccordCategories,
+  useLikedFragrances,
+  useLikedBrands,
+  useLikedAccords,
+} from "@/hooks/supabase/use-user-insights"
 
 // Mutation hooks
 import { useGenerateAndSavePersonality } from "@/hooks/supabase/use-generate-save-personality"
-import { useGetLikedFragrances } from "@/hooks/supabase/use-liked-fragrances"
-import { useGetLikedAccords } from "@/hooks/supabase/use-liked-accords"
 
 // ─────────────────────────────────────
 // Taste Insights page
@@ -34,18 +33,18 @@ export function InsightsPage({ user }: { user: string }) {
   const { data: fragrances = [] } = useFragrances()
 
   const { data: likedBrandsData = [], isSuccess: isBrandsReady } =
-    useGetLikedBrands(user)
+    useLikedBrands(user)
 
   const { data: likedAccords = [], isSuccess: isAccordsReady } =
-    useGetLikedAccords(user)
+    useLikedAccords(user)
 
   const {
     data: likedAccordCategoriesData = [],
     isSuccess: isAccordsCatgoriesReady,
-  } = useGetLikedAccordCategories(user)
+  } = useLikedAccordCategories(user)
 
   const { data: likedFragrances = [], isSuccess: isLikedReady } =
-    useGetLikedFragrances(user)
+    useLikedFragrances(user)
 
   const { data: personality, isPending: personalityPending } =
     useGetPersonality(user)

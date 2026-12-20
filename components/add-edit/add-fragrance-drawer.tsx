@@ -24,11 +24,11 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useAccords } from "@/hooks/supabase/use-accords"
 import { useCharacters } from "@/hooks/supabase/use-characters"
-import { useCreateFragrance } from "@/hooks/supabase/use-create-fragrance"
 import {
   PartialFragranceSaveError,
   type CreateFragranceInput,
-} from "@/lib/supabase/create-fragrance"
+  useCreateFragrance,
+} from "@/hooks/supabase/use-create-fragrance"
 
 const detailFields = [
   { name: "name", label: "Name" },

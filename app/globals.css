@@ -35,7 +35,7 @@
   --sidebar-accent-foreground: oklch(0.212 0.019 322.12);
   --sidebar-border: oklch(0.922 0.005 325.62);
   --sidebar-ring: oklch(0.711 0.019 323.02);
-  --background: hwb(300 98% 0%);
+  --background: #fdfcfd;
   --foreground: oklch(0.145 0.008 326);
 }
 

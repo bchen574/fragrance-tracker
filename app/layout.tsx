@@ -39,15 +39,15 @@ export default function RootLayout({
         fontMono.variable,
         "font-sans",
         inter.variable,
-        geistHeading.variable,
-        "dark"
+        geistHeading.variable
       )}
     >
       <body className="flex flex-col items-center">
         <ThemeProvider>
-          <Navigation />
-
-          <Providers>{children}</Providers>
+          <Providers>
+            <Navigation />
+            {children}
+          </Providers>
           <Toaster />
         </ThemeProvider>
       </body>

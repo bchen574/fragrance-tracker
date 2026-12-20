@@ -10,6 +10,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 
+import { RefreshCw } from "lucide-react"
+
 type RefreshPersonalityDialogProps = {
   disabled: boolean
   isPending: boolean
@@ -34,6 +36,7 @@ export function RefreshPersonalityDialog({
         }
       >
         {isPending ? "Generating..." : "Refresh Analysis"}
+        {isPending ? null : <RefreshCw />}
       </DialogTrigger>
 
       <DialogContent className="z-100">

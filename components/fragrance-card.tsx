@@ -9,8 +9,10 @@ import { Separator } from "@/components/ui/separator"
 import { Fragrance } from "@/types/fragrance"
 
 import { Badge } from "@/components/ui/badge"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 import { SquarePen, Layers, Drama, Heart } from "lucide-react"
+
 import type { Review } from "../types/fragrance"
 
 type FragranceAttributeType = "accord" | "character"
@@ -48,8 +50,8 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
           ? props.values.map((accord) => (
               <Badge
                 key={accord.id}
-                variant="default"
-                className="bg-pink-50 text-gray-700 dark:bg-pink-500/7 dark:text-gray-300"
+                variant="secondary"
+                className="dark:bg-mauve-700/50"
               >
                 {accord.name}
               </Badge>
@@ -57,8 +59,8 @@ function FragranceAttributeList(props: FragranceAttributeListProps) {
           : props.values.map((character) => (
               <Badge
                 key={character.id}
-                variant="default"
-                className="bg-pink-50 text-gray-700 dark:bg-pink-500/7 dark:text-gray-300"
+                variant="secondary"
+                className="dark:bg-mauve-700/50"
               >
                 {character.name}
               </Badge>
@@ -76,27 +78,22 @@ function FragranceReviewList({ reviews = [] }: { reviews?: Review[] }) {
   if (visibleReviews.length === 0) return null
 
   return (
-    <div className="z-0 flex w-full flex-col gap-1">
-      <Separator className="bg-muted-foreground opacity-10" />
-      <div className="flex flex-row flex-wrap gap-x-5 gap-y-2 pt-1">
-        {visibleReviews.map((review) => (
-          <div className="flex flex-row text-xs" key={review.user}>
-            <p className="text-muted-foreground">
-              <span className="font-medium text-foreground">
-                {review.user}
-                {review.text && ":"}
-              </span>
-              {review.text && ` ${review.text}`}
-            </p>
-
+    <div className="flex flex-row flex-wrap gap-x-5 gap-y-2 px-5 pt-1">
+      {visibleReviews.map((review) => (
+        <div
+          className="flex flex-row items-start gap-2 text-xs md:items-center"
+          key={review.user}
+        >
+          <div className="flex flex-row items-center gap-2 rounded-full bg-secondary px-2 py-1 dark:bg-mauve-700/50">
+            <p className="text-xs">{review.user === "Brian" ? "BC" : "CO"}</p>
             {review.liked && (
-              <div className="flex h-4 flex-col justify-center p-0.5">
-                <Heart className="fill-rose-600 text-rose-600" />
-              </div>
+              <Heart className="h-3 w-3 fill-rose-600 text-rose-600" />
             )}
           </div>
-        ))}
-      </div>
+
+          <p className="min-h-6 pt-1">{review.text && ` ${review.text}`}</p>
+        </div>
+      ))}
     </div>
   )
 }
@@ -109,36 +106,27 @@ export function FragranceCard({
   reviews,
   characters,
 }: Fragrance) {
+  const props = { id, brand, name, accords, reviews, characters }
   return (
     <Drawer swipeDirection="right">
-      <Card className="w-full gap-1 rounded-sm">
-        <CardHeader>
-          <div className="flex flex-row flex-wrap gap-x-5 gap-y-4 pb-1">
-            <div className="align-center 0 flex flex-row gap-1">
-              <h4 className="font-medium">{name}</h4>
-              <h4>·</h4>
-              <h4 className="text-muted-foreground">{brand}</h4>
-            </div>
-            <div className="flex flex-row flex-wrap gap-x-4 gap-y-2">
-              <FragranceAttributeList type="accord" values={accords} />
-              <FragranceAttributeList type="character" values={characters} />
-            </div>
+      <div className="flex flex-col gap-3 rounded-lg border border-border bg-card py-3">
+        <div className="flex flex-row items-center justify-between gap-1 px-4 *:text-sm">
+          <div className="flex flex-row gap-1">
+            <h4>{name}</h4>
+            <h4>·</h4>
+            <h4 className="text-muted-foreground">{brand}</h4>
           </div>
-          <CardAction>
-            <EditFragranceDrawer
-              id={id}
-              name={name}
-              brand={brand}
-              accords={accords}
-              characters={characters}
-              reviews={reviews}
-            />
-          </CardAction>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+          <EditFragranceDrawer {...props} />
+        </div>
+        <Separator></Separator>
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-row flex-wrap gap-x-4 gap-y-2 px-4">
+            <FragranceAttributeList type="accord" values={accords} />
+            <FragranceAttributeList type="character" values={characters} />
+          </div>
           <FragranceReviewList reviews={reviews} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </Drawer>
   )
 }
