@@ -106,7 +106,7 @@ export function FragranceList({ fragrances }: { fragrances: Fragrance[] }) {
 
       {Object.entries(groupedFragrances).map(([brand, group]) => (
         <div key={brand} className="flex flex-col gap-3 pb-4">
-          <h2 className="sticky top-0 z-10 text-xs text-muted-foreground">
+          <h2 className="z-10 text-xs text-muted-foreground">
             {brand} ({group?.length})
           </h2>
 
