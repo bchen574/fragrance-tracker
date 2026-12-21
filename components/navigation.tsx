@@ -9,8 +9,9 @@ import {
 } from "@/components/ui/navigation-menu"
 import Image from "next/image"
 import { AddFragranceDrawer } from "./add-fragrance-drawer"
-import { Button } from "@base-ui/react"
+import { Button } from "@/components/ui/button"
 import { Menu } from "lucide-react"
+import { useState } from "react"
 import {
   Drawer,
   DrawerClose,
@@ -38,7 +39,13 @@ const navMenuItems = [
 
 type NaveMenuItem = typeof navMenuItems
 
-function MobileNavLinks({ navMenuItems }: { navMenuItems: NaveMenuItem }) {
+function MobileNavLinks({
+  navMenuItems,
+  onNavigate,
+}: {
+  navMenuItems: NaveMenuItem
+  onNavigate: () => void
+}) {
   return (
     <NavigationMenu>
       <NavigationMenuList className="flex flex-col">
@@ -54,7 +61,9 @@ function MobileNavLinks({ navMenuItems }: { navMenuItems: NaveMenuItem }) {
                     return (
                       <NavigationMenuLink
                         key={nestedItem.label}
-                        render={<Link href={nestedItem.href} />}
+                        render={
+                          <Link href={nestedItem.href} onClick={onNavigate} />
+                        }
                       >
                         {nestedItem.label}
                       </NavigationMenuLink>
@@ -66,7 +75,9 @@ function MobileNavLinks({ navMenuItems }: { navMenuItems: NaveMenuItem }) {
           } else {
             return (
               <NavigationMenuItem key={item.label}>
-                <NavigationMenuLink render={<Link href={item.href} />}>
+                <NavigationMenuLink
+                  render={<Link href={item.href} onClick={onNavigate} />}
+                >
                   {item.label}
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -133,17 +144,21 @@ const navMenu = (
 )
 
 function MobileNav() {
+  const [open, setOpen] = useState(false)
   return (
     <Drawer swipeDirection="left">
       <DrawerTrigger
         render={
-          <Button variant="outline">
+          <Button variant="ghost">
             <Menu />
           </Button>
         }
       ></DrawerTrigger>
       <DrawerContent className="w-50 items-start px-2 pt-3">
-        <MobileNavLinks navMenuItems={navMenuItems} />
+        <MobileNavLinks
+          navMenuItems={navMenuItems}
+          onNavigate={() => setOpen(false)}
+        />
       </DrawerContent>
     </Drawer>
   )
@@ -151,7 +166,7 @@ function MobileNav() {
 
 export function Navigation() {
   return (
-    <div className="flex w-full">
+    <div className="flex w-full justify-center">
       {/* desktop nav */}
       <div className="bg-r sticky top-0 z-50 mx-4 hidden w-full max-w-5xl items-center justify-between bg-background px-4 pt-4 pb-4 shadow-lg shadow-background md:flex md:px-6 lg:px-6">
         {navMenu}
