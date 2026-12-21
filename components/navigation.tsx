@@ -146,7 +146,7 @@ const navMenu = (
 function MobileNav() {
   const [open, setOpen] = useState(false)
   return (
-    <Drawer swipeDirection="left">
+    <Drawer swipeDirection="left" open={open} onOpenChange={setOpen}>
       <DrawerTrigger
         render={
           <Button variant="ghost">
