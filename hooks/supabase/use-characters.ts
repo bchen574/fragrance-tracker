@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { supabase } from "./client"
+import { supabase } from "../../lib/supabase/client"
 import type { Character } from "@/types/character"
 
 type CharactersRow = {

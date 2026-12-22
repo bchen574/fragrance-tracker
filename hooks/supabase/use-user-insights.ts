@@ -1,4 +1,4 @@
-import { supabase } from "./client"
+import { supabase } from "../../lib/supabase/client"
 import { useQuery } from "@tanstack/react-query"
 
 export async function getUserInsights(name: string) {

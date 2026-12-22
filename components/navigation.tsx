@@ -166,14 +166,14 @@ function MobileNav() {
 
 export function Navigation() {
   return (
-    <div className="flex w-full justify-center">
+    <div className="sticky top-0 z-50 flex w-full justify-center bg-background">
       {/* desktop nav */}
-      <div className="bg-r sticky top-0 z-50 mx-4 hidden w-full max-w-5xl items-center justify-between bg-background px-4 pt-4 pb-4 shadow-lg shadow-background md:flex md:px-6 lg:px-6">
+      <div className="=hidden w-full max-w-5xl items-center justify-between bg-background pt-4 pb-4 shadow-lg shadow-background md:flex md:px-6 lg:px-6">
         {navMenu}
         <AddFragranceDrawer />
       </div>
       {/* mobile nav */}
-      <div className="sticky top-0 z-50 flex flex-1 flex-row items-center justify-between px-4 pt-4 pb-4 shadow-lg shadow-background md:hidden">
+      <div className="flex flex-1 flex-row items-center justify-between px-4 pt-4 pb-4 shadow-lg shadow-background md:hidden">
         <div className="flex flex-row items-center gap-2">
           <Image
             src="/flower_logo.svg"

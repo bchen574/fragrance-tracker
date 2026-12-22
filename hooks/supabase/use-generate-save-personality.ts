@@ -4,7 +4,7 @@ import {
   type PersonalityInput,
   type Personality,
 } from "@/lib/openai/generate-personality"
-import { supabase } from "./client"
+import { supabase } from "../../lib/supabase/client"
 
 async function savePersonality({
   userName,

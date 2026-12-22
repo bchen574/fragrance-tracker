@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { supabase } from "./client"
+import { supabase } from "../../lib/supabase/client"
 
 async function deleteFragrance(fragranceId: number) {
   const { data, error } = await supabase

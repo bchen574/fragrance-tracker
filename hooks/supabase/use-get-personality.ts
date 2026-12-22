@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { supabase } from "./client"
+import { supabase } from "../../lib/supabase/client"
 import type { Personality } from "@/lib/openai/generate-personality"
 
 export function useGetPersonality(name: string) {
@@ -9,9 +9,7 @@ export function useGetPersonality(name: string) {
   })
 }
 
-async function getPersonality(
-  name: string
-): Promise<Personality | null> {
+async function getPersonality(name: string): Promise<Personality | null> {
   const { data, error } = await supabase
     .from("personality_insight")
     .select(

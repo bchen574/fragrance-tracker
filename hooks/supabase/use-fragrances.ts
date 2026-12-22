@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { supabase } from "./client"
+import { supabase } from "../../lib/supabase/client"
 import { defaultAccordStrength, type AccordStrength } from "@/types/accord"
 import type { Fragrance } from "@/types/fragrance"
 
