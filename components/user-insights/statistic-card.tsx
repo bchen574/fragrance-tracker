@@ -8,7 +8,7 @@ export function StatisticCard({
   value: number
 }) {
   const iconDisplay =
-    metric === "tried" ? <CircleCheckIcon size={16} /> : <Heart size={16} />
+    metric === "tried" ? <CircleCheckIcon size={20} /> : <Heart size={16} />
 
   const titleLabel = metric === "tried" ? "Tried" : "Liked"
 
@@ -17,7 +17,7 @@ export function StatisticCard({
       <div className="flex justify-between">
         <p className="text-muted-foreground">{titleLabel}</p>
 
-        <div className="bg-primary/15 p-2 *:rounded-md *:text-primary">
+        <div className="rounded-md bg-primary/15 p-2 *:text-primary">
           {iconDisplay}
         </div>
       </div>
