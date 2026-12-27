@@ -168,7 +168,7 @@ export function Navigation() {
   return (
     <div className="sticky top-0 z-50 flex w-full justify-center bg-background">
       {/* desktop nav */}
-      <div className="=hidden w-full max-w-5xl items-center justify-between bg-background pt-4 pb-4 shadow-lg shadow-background md:flex md:px-6 lg:px-6">
+      <div className="= hidden w-full max-w-5xl items-center justify-between bg-background pt-4 pb-4 shadow-lg shadow-background md:flex md:px-6 lg:px-6">
         {navMenu}
         <AddFragranceDrawer />
       </div>
